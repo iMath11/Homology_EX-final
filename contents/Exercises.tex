@@ -1,0 +1,2073 @@
+\section{Exercises}
+
+% \begin{exercise}
+% Let $R$ be a commutative ring, $M$ an $R$-module, and $S\subset R$ a multiplicative set. Define the localization $S^{-1}M$ in direct analogy with the construction of $S^{-1}R$, and prove that $S^{-1}M$ is naturally an $S^{-1}R$-module.
+% \end{exercise}
+
+% \begin{proof}
+% \textbf{Define the localization $S^{-1}M$}
+
+% Consider the set $M\times S$ and the relation $\sim$ defined by
+% \[
+% (m,s)\sim(m',s')\quad\Longleftrightarrow\quad \exists\,t\in S:\; t\bigl(s'm - sm'\bigr)=0\ \text{ in } M.
+% \]
+% We claim that $\sim$ is an equivalence relation.
+% \begin{enumerate}
+%     \item \textit{Reflexivity}: take $t=1$ to get $1\cdot(s m - s m)=0$.
+    
+%     \item \textit{Symmetry}: if $t(s'm-sm')=0$, then $t(sm'-s'm)=0$.
+
+%     \item \textit{Transitivity}: if $t_1(s'm-sm')=0$ and $t_2(s''m'-s'm'')=0$, then
+% \[
+% t_1t_2\bigl(s''s'm - ss''m'\bigr)=t_2s''\underbrace{t_1(s'm-sm')}_{=0}=0,
+% \]
+% \[t_1t_2\bigl(ss''m' - s'sm''\bigr)=t_1s\underbrace{t_2(s''m'-s'm'')}_{=0}=0.
+% \]
+% Adding the equalities yields $t_1t_2\bigl(s''s'm - s'sm''\bigr)=0$, hence $(m,s)\sim(m'',s'')$.
+% \end{enumerate}
+% The localization of $M$ at $S$ is the set of equivalence classes
+% \[
+% S^{-1}M\;:=\;(M\times S)/\!\sim,
+% \]
+% and we denote the class of $(m,s)$ by the fraction $\dfrac{m}{s}$.
+
+% \textbf{Addition on $S^{-1}M$.}
+
+% Define
+% \[
+% \dfrac{m}{s}+\dfrac{m'}{s'} \;:=\; \dfrac{s'm+sm'}{ss'}.
+% \]
+% It is well-defined. Indeed, suppose $\dfrac{m}{s}=\dfrac{\tilde m}{\tilde s}$ and $\dfrac{m'}{s'}=\dfrac{\tilde m'}{\tilde s'}$.
+% Thus there exist $t,u\in S$ with $t(\tilde s m - s\tilde m)=0$ and $u(\tilde s' m' - s' \tilde m')=0$.
+% We must show
+% \[
+% \dfrac{s'm+sm'}{ss'}=\dfrac{\tilde s' \tilde m + \tilde s \tilde m'}{\tilde s \tilde s'}.
+% \]
+% There is $v=ut\in S$ such that
+% \[
+%     v\Bigl(\tilde s\tilde s'\,(s'm+sm')-ss'(\tilde s' \tilde m + \tilde s \tilde m')\Bigr)
+%     =u\tilde s's' t\bigl(\tilde s m - s \tilde m\bigr)
+% + t\tilde s s u\bigl(\tilde s' m' - s' \tilde m'\bigr)=0
+% \]
+
+% It is straightforward to check that this addition makes $S^{-1}M$ into an abelian group, with additive identity $0/1$ and inverse $-(m/s)=(-m)/s$.
+
+% \medskip
+% \textbf{$S^{-1}R$ acts on $S^{-1}M$.}
+
+% Define scalar multiplication.
+% \[
+% \Bigl(\dfrac{a}{u}\Bigr)\cdot\Bigl(\dfrac{m}{s}\Bigr)\ :=\ \dfrac{am}{us}\ \in S^{-1}M.
+% \]
+
+% If $\dfrac{m}{s}=\dfrac{m'}{s'}$, pick $t\in S$ with $t(s'm-sm')=0$. Then
+% \[
+% t\Bigl(s'(am)-s(am')\Bigr)=a\cdot t\bigl(s'm-sm'\bigr)=0,
+% \]
+% so 
+% \[\dfrac{am}{us}=\dfrac{am'}{us'}.\]
+
+% If $\dfrac{a}{u}=\dfrac{a'}{u'}$ in $S^{-1}R$, there is $t\in S$ with $t(u'a-ua')=0$ in $R$. Then for any $(m,s)$,
+% \[
+% t\Bigl(u'(am)-u(a'm)\Bigr)=\bigl(t(u'a-ua')\bigr)m=0\ \ \text{in } M,
+% \]
+% so $\dfrac{am}{us}=\dfrac{a'm}{u's}$ in $S^{-1}M$.
+
+% \medskip
+% \textbf{Module axioms.}
+% For $a/u, b/v\in S^{-1}R$ and $x=m/s,\ y=m'/s'\in S^{-1}M$,
+% \[
+% \Bigl(\dfrac{a}{u}+\dfrac{b}{v}\Bigr)\cdot \dfrac{m}{s}
+% =\dfrac{va+ub}{vu}\cdot\dfrac{m}{s}
+% =\dfrac{(va+ub)m}{vus}
+% =\dfrac{vam}{vus}+\dfrac{ubm}{vus}
+% =\dfrac{a}{u}\cdot\dfrac{m}{s}+\dfrac{b}{v}\cdot\dfrac{m}{s},
+% \]
+% \[
+% \dfrac{a}{u}\cdot\Bigl(\dfrac{m}{s}+\dfrac{m'}{s'}\Bigr)
+% =\dfrac{a}{u}\cdot\dfrac{s'm+sm'}{ss'}
+% =\dfrac{a(s'm+sm')}{uss'}
+% =\dfrac{as'm}{uss'}+\dfrac{asm'}{uss'}
+% =\dfrac{a}{u}\cdot\dfrac{m}{s}+\dfrac{a}{u}\cdot\dfrac{m'}{s'},
+% \]
+% \[
+% \Bigl(\dfrac{a}{u}\cdot\dfrac{b}{v}\Bigr)\cdot\dfrac{m}{s}
+% =\dfrac{ab}{uv}\cdot\dfrac{m}{s}
+% =\dfrac{(ab)m}{uvs}
+% =\dfrac{a}{u}\cdot\Bigl(\dfrac{bm}{vs}\Bigr)
+% =\dfrac{a}{u}\cdot\Bigl(\dfrac{b}{v}\cdot\dfrac{m}{s}\Bigr),
+% \qquad
+% \dfrac{1}{1}\cdot\dfrac{m}{s}=\dfrac{m}{s}.
+% \]
+% Thus $S^{-1}M$ is an $S^{-1}R$-module.
+
+% \medskip
+% \textbf{Canonical map and universal property.}
+
+% Define the $R$-linear map (often called the \emph{localization map})
+% \[
+% \iota_M:M\longrightarrow S^{-1}M,\qquad \iota_M(m)=\dfrac{m}{1}.
+% \]
+% Then $\iota_M(sm)=\dfrac{sm}{1}=\dfrac{m}{1/s}$ becomes invertible after inverting $S$.
+% More precisely, $S^{-1}M$ together with $\iota_M$ enjoys the universal property:
+% for any $R$-module $N$ in which every $s\in S$ acts invertibly (i.e.\ the maps $N\xrightarrow{\cdot s}N$ are bijections), there exists a unique $S^{-1}R$-linear map
+% \[
+% \widetilde{f}:S^{-1}M\to N\quad \text{with}\quad \widetilde{f}\!\left(\dfrac{m}{s}\right)=s^{-1}f(m),
+% \]
+% for each $R$-linear $f:M\to N$ (where $s^{-1}$ denotes the inverse of the endomorphism ``multiplication by $s$'' on $N$).
+% This characterizes $S^{-1}M$ up to unique isomorphism.
+
+% \medskip
+% \textbf{Functoriality (optional).}
+
+% If $\varphi:M\to N$ is $R$-linear, define
+% \[
+% S^{-1}\varphi: S^{-1}M\to S^{-1}N,\qquad S^{-1}\varphi\!\left(\dfrac{m}{s}\right)=\dfrac{\varphi(m)}{s}.
+% \]
+% This is well-defined and $S^{-1}R$-linear, making $M\mapsto S^{-1}M$ a functor $R\text{-}\mathrm{Mod}\to S^{-1}R\text{-}\mathrm{Mod}$.
+
+% \medskip
+% \textbf{Conclusion.}
+% The set of fractions $S^{-1}M$ with the operations above is an $S^{-1}R$-module, functorially constructed from $M$; it is characterized by inverting the action of all elements of $S$ on $M$.
+% \end{proof}
+
+
+% \begin{exercise}
+% Let $R$ and $S$ be as above. Show that if
+% \[
+% 0\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow 0
+% \]
+% is a short exact sequence of $R$-modules, then
+% \[
+% 0\longrightarrow S^{-1}M'\longrightarrow S^{-1}M\longrightarrow S^{-1}M''\longrightarrow 0
+% \]
+% is a short exact sequence of $S^{-1}R$-modules.
+% \end{exercise}
+% % \begin{proof}
+    
+% % \end{proof}
+% % \begin{exercise}
+% % Let $R$ be a commutative ring and $S \subseteq R$ a multiplicative subset. 
+% % Show that if
+% % \[
+% % 0 \longrightarrow M' \xrightarrow{i} M \xrightarrow{p} M'' \longrightarrow 0
+% % \]
+% % is a short exact sequence of $R$-modules, then
+% % \[
+% % 0 \longrightarrow S^{-1}M' \xrightarrow{S^{-1}i} S^{-1}M \xrightarrow{S^{-1}p} S^{-1}M'' \longrightarrow 0
+% % \]
+% % is a short exact sequence of $S^{-1}R$-modules.
+% % \end{exercise}
+
+% \begin{proof}
+% Applying localization gives $R$-linear maps
+% \[
+% S^{-1}M' \xrightarrow{\,S^{-1}i\,} S^{-1}M \xrightarrow{\,S^{-1}p\,} S^{-1}M'',
+% \]
+% which are $S^{-1}R$-linear by construction. We now check exactness step by step.
+
+% \medskip
+% \noindent\emph{Injectivity of $S^{-1}i$.}
+
+% Suppose $\dfrac{m'}{s} \in S^{-1}M'$ satisfies
+% \[
+% (S^{-1}i)\!\left(\dfrac{m'}{s}\right) \;=\; \dfrac{i(m')}{s} \;=\; 0 \quad \text{in } S^{-1}M.
+% \]
+% By the criterion for equality to $0$ in a localization, there exists $t \in S$ such that
+% $t \cdot i(m') = 0$ in $M$. Since $i$ is injective, this implies $t \cdot m' = 0$ in $M'$, hence
+% $\dfrac{m'}{s} = 0$ in $S^{-1}M'$. Thus $S^{-1}i$ is injective.
+
+% \medskip
+% \noindent\emph{Exactness in the middle.}  
+
+% We need to show
+% \[
+% \operatorname{im}(S^{-1}i) \;=\; \ker(S^{-1}p).
+% \]
+
+% \smallskip
+% \emph{(a) Inclusion $\subseteq$.}  
+% For $m' \in M'$, we have $p(i(m'))=0$, so clearly 
+% \[
+% (S^{-1}p)\!\left( (S^{-1}i)\!\left(\dfrac{m'}{s}\right)\right) 
+% = (S^{-1}p)\!\left(\dfrac{i(m')}{s}\right) 
+% = \dfrac{p(i(m'))}{s} 
+% = \dfrac{0}{s} = 0,
+% \]
+% hence $\operatorname{im}(S^{-1}i) \subseteq \ker(S^{-1}p)$.
+
+% \smallskip
+% \emph{(b) Inclusion $\supseteq$.}  
+% Suppose $\dfrac{m}{s} \in S^{-1}M$ with $(S^{-1}p)(\dfrac{m}{s}) = \dfrac{p(m)}{s} = 0$ in $S^{-1}M''$. Then there exists $t \in S$ such that
+% $t \cdot p(m) = 0$ in $M''$. By exactness of the original sequence, we have
+% $t \cdot m \in \ker(p) = \operatorname{im}(i)$, so there exists $m' \in M'$ with $t m = i(m')$. Thus,
+% \[
+% \dfrac{m}{s} 
+% = \dfrac{t m}{s t} 
+% = \dfrac{i(m')}{s t} 
+% = (S^{-1}i)\!\left(\dfrac{m'}{s t}\right).
+% \]
+% Hence $\dfrac{m}{s} \in \operatorname{im}(S^{-1}i)$. Therefore,
+% $\ker(S^{-1}p) \subseteq \operatorname{im}(S^{-1}i)$.
+
+% \smallskip
+% Combining (a) and (b), we conclude that
+% \[
+% \operatorname{im}(S^{-1}i) = \ker(S^{-1}p).
+% \]
+
+% \medskip
+% \noindent\emph{Surjectivity of $S^{-1}p$.}  
+
+% Take $\dfrac{m''}{s} \in S^{-1}M''$. Since $p$ is surjective, choose $m \in M$ with $p(m) = m''$. Then
+% \[
+% (S^{-1}p)\!\left(\dfrac{m}{s}\right) = \dfrac{p(m)}{s} = \dfrac{m''}{s},
+% \]
+% so $S^{-1}p$ is surjective.
+
+% \medskip
+% \noindent\emph{Conclusion.}  
+% We have shown that
+% \[
+% 0 \longrightarrow S^{-1}M' \xrightarrow{S^{-1}i} S^{-1}M \xrightarrow{S^{-1}p} S^{-1}M'' \longrightarrow 0
+% \]
+% is exact as a sequence of $S^{-1}R$-modules.
+
+% \medskip
+% \noindent\emph{Alternative argument (flatness).}  
+% Note that $S^{-1}M \cong S^{-1}R \otimes_R M$. Since $S^{-1}R$ is a flat $R$-module, the functor 
+% $S^{-1}(-) \cong S^{-1}R \otimes_R -$ is exact. This provides a conceptual proof of the same result.
+% \end{proof}
+
+
+% \begin{exercise}
+% Let $V$ be a vector space over a field $K$, and let $U, W \leq V$ be subspaces. 
+% Prove the dimension formula
+% \[
+% \dim U + \dim W \;=\; \dim(U+W) + \dim(U\cap W).
+% \]
+% \end{exercise}
+
+% \begin{proof}
+% We present two approaches.
+
+% \medskip
+% \noindent\textbf{Method 1 (Basis counting).}  
+% Let $r = \dim(U \cap W)$. Choose a basis
+% \[
+% \mathcal{B}_0 = \{x_1,\dots,x_r\}
+% \]
+% of $U \cap W$. Extend this to bases of $U$ and $W$:
+% \[
+% \mathcal{B}_U = \{x_1,\dots,x_r,u_{r+1},\dots,u_m\} \quad\text{basis of $U$}, 
+% \]
+% \[
+% \mathcal{B}_W = \{x_1,\dots,x_r,w_{r+1},\dots,w_n\} \quad\text{basis of $W$}.
+% \]
+% Thus $\dim U = m$, $\dim W = n$, and $\dim(U\cap W)=r$.
+
+% We claim that
+% \[
+% \mathcal{B} = \{x_1,\dots,x_r,u_{r+1},\dots,u_m,w_{r+1},\dots,w_n\}
+% \]
+% is a basis of $U+W$.
+
+% \smallskip
+% \emph{Spanning:} Any $v \in U+W$ can be written $v = u+w$ with $u \in U$, $w \in W$. Writing $u$ in $\mathcal{B}_U$ and $w$ in $\mathcal{B}_W$ expresses $v$ as a linear combination of vectors in $\mathcal{B}$. Hence $\mathcal{B}$ spans $U+W$.
+
+% \smallskip
+% \emph{Linear independence:} Suppose
+% \[
+% \sum_{i=1}^r \alpha_i x_i + \sum_{j=r+1}^m \beta_j u_j + \sum_{k=r+1}^n \gamma_k w_k = 0.
+% \]
+% Rearranging,
+% \[
+% \underbrace{\sum_{i=1}^r \alpha_i x_i + \sum_{j=r+1}^m \beta_j u_j}_{\in U} 
+% = - \underbrace{\sum_{k=r+1}^n \gamma_k w_k}_{\in W}.
+% \]
+% Thus this vector lies in $U \cap W$, so it is a linear combination of $x_1,\dots,x_r$.  
+% But in the basis $\mathcal{B}_U$, the coefficients of $u_{r+1},\dots,u_m$ must vanish, giving $\beta_{r+1}=\cdots=\beta_m=0$.  
+% Similarly, in $\mathcal{B}_W$, the coefficients of $w_{r+1},\dots,w_n$ must vanish, giving $\gamma_{r+1}=\cdots=\gamma_n=0$.  
+% Finally, $\sum_{i=1}^r \alpha_i x_i=0$ forces $\alpha_1=\cdots=\alpha_r=0$.  
+% Hence all coefficients are zero, so $\mathcal{B}$ is linearly independent.
+
+% Therefore $\mathcal{B}$ is a basis of $U+W$, so
+% \[
+% \dim(U+W) = |\mathcal{B}| = r + (m-r) + (n-r) = m+n-r.
+% \]
+% Thus
+% \[
+% \dim U + \dim W = m+n = \dim(U+W) + r = \dim(U+W) + \dim(U\cap W).
+% \]
+
+% \medskip
+% \noindent\textbf{Method 2 (Rank–nullity).}  
+% Consider the linear map
+% \[
+% T: U \longrightarrow (U+W)/W, \qquad T(u) = u + W.
+% \]
+% Then
+% \[
+% \ker T = \{u \in U : u \in W\} = U \cap W.
+% \]
+% Moreover, $\operatorname{im} T = (U+W)/W$, because for any $v+W \in (U+W)/W$ with $v \in U+W$, we can write $v=u+w$ with $u \in U$, $w \in W$, so $v+W = u+W = T(u)$.
+
+% Hence
+% \[
+% \dim \operatorname{im}T = \dim\bigl((U+W)/W\bigr) = \dim(U+W) - \dim W.
+% \]
+% By the rank–nullity theorem,
+% \[
+% \dim U = \dim \ker T + \dim \operatorname{im} T 
+% = \dim(U\cap W) + \bigl(\dim(U+W) - \dim W\bigr).
+% \]
+% Rearranging gives the desired dimension formula:
+% \[
+% \dim U + \dim W = \dim(U+W) + \dim(U\cap W).
+% \]
+% \end{proof}
+
+
+
+% \begin{exercise}
+% Let $A$ be a subgroup of the additive group $\mathbb{R}^n$ with the property that every bounded subset of $\mathbb{R}^n$ contains only finitely many elements of $A$. Prove that $A$ is a free abelian group of rank $\le n$.
+% % \emph{Hint:} Proceed by induction on the maximal number $m$ of $\mathbb{R}$-linearly independent elements of $A$. Let $v_1,\dots,v_m$ be a maximal such set, and let $A_0$ be the subgroup of $A$ lying in the span of $v_1,\dots,v_{m-1}$. One may show that every element of $A_0$ is an \emph{integer} linear combination of $v_1,\dots,v_{m-1}$. Let $S\subset A$ be the set of $v=a_1v_1+\cdots+a_mv_m$ with $a_1,\dots,a_{m-1}\in[0,1)$ and $a_m\in[0,1]$. Choose $v_m\in S$ with $a_m$ minimal and $a_m\ne 0$. Show that $\{v_1,\dots,v_m\}$ is a $\mathbb{Z}$-basis of $A$.
+% \end{exercise}
+
+% \begin{proof}
+% We argue by induction on the maximal number $m$ of $\mathbb{R}$-linearly independent elements of $A$.
+
+% \medskip
+% \noindent\emph{Base case $m=0$:}  
+% If no nonzero element of $A$ exists, then $A=\{0\}$, which is free abelian of rank $0$.
+
+% \medskip
+% \noindent\emph{Base case $m=1$:}  
+% Suppose $m=1$, and let $v_1\in A$ be nonzero. Then any element $a\in A$ lies in $\operatorname{span}_{\mathbb{R}}\{v_1\}$, hence $a=\lambda v_1$ for some $\lambda\in\mathbb{R}$. If $\lambda$ is not an integer, then the subgroup generated by $v_1$ and $a$ would contain infinitely many distinct points within a bounded interval on the line spanned by $v_1$, contradicting the assumption that $A$ is discrete in bounded sets. Hence $\lambda\in\mathbb{Z}$, and so $A=\mathbb{Z}v_1$ is free of rank $1$.
+
+% \medskip
+% \noindent\emph{Induction step:}  
+% Assume the result holds whenever the maximal number of $\mathbb{R}$-linearly independent elements is $m-1$. Now suppose $m$ is maximal for $A$.
+
+% Choose $\mathbb{R}$-linearly independent elements
+% \[
+% v_1,\dots,v_m \in A
+% \]
+% forming a maximal $\mathbb{R}$-linearly independent subset of $A$.  
+
+% Let
+% \[
+% A_0 = A \cap \operatorname{span}_{\mathbb{R}}\{v_1,\dots,v_{m-1}\}.
+% \]
+% By maximality, any element of $A_0$ is $\mathbb{R}$-linearly dependent on $v_1,\dots,v_{m-1}$. Using the induction hypothesis, we deduce
+% \[
+% A_0 = \mathbb{Z}v_1 + \cdots + \mathbb{Z}v_{m-1}.
+% \]
+
+% \medskip
+% \noindent\emph{Step 1: Constructing a candidate $v_m$.}  
+% Consider the set
+% \[
+% S = \left\{ v = a_1 v_1 + \cdots + a_{m-1} v_{m-1} + a_m v_m \in A : 
+% a_1,\dots,a_{m-1}\in[0,1), \; a_m\in[0,1]\right\}.
+% \]
+% Since $A$ is discrete in bounded sets, $S$ is finite. Thus, there exists $v_m\in S$ with $a_m$ minimal among all such representations with $a_m\ne 0$.
+
+% \medskip
+% \noindent\emph{Step 2: Claim that $\{v_1,\dots,v_m\}$ is a $\mathbb{Z}$-basis of $A$.}
+
+% Take any $a\in A$. Write
+% \[
+% a = b_1 v_1 + \cdots + b_{m-1} v_{m-1} + b_m v_m,\qquad b_i \in \mathbb{R}.
+% \]
+% By subtracting suitable integer multiples of $v_1,\dots,v_{m-1},v_m$, we may assume
+% \[
+% 0 \le b_1,\dots,b_{m-1} < 1, \quad 0 \le b_m \le 1.
+% \]
+% Thus the adjusted element lies in $S$. But by minimality of $a_m$ in the choice of $v_m$, we must have $b_m=0$ or $b_m=a_m$.  
+
+% If $b_m=0$, then $a\in A_0$, hence $a$ is an integer combination of $v_1,\dots,v_{m-1}$. 
+
+% If $b_m=a_m$, then $a$ differs from an integer multiple of $v_m$ by an element of $A_0$, hence is an integer combination of $v_1,\dots,v_{m}$.
+
+% Therefore every $a\in A$ is an integer linear combination of $v_1,\dots,v_m$. Since they are $\mathbb{R}$-linearly independent, they are also $\mathbb{Z}$-linearly independent.
+
+% \medskip
+% \noindent\emph{Conclusion:}  
+% Thus $\{v_1,\dots,v_m\}$ is a $\mathbb{Z}$-basis of $A$, so $A\cong \mathbb{Z}^m$ with $m\le n$.
+
+% Hence $A$ is a free abelian group of rank at most $n$.
+% \end{proof}
+
+\begin{exercise}[5]
+Let $M,M',N$ be $R$-modules. Prove the natural isomorphisms
+\[
+\Hom_R(M\oplus M',N)\cong \Hom_R(M,N)\oplus \Hom_R(M',N),\]
+\[
+\Hom_R(N,M\oplus M')\cong \Hom_R(N,M)\oplus \Hom_R(N,M').
+\]
+\end{exercise}
+
+\begin{proof}
+Let $\iota_M:M\to M\oplus M'$, $\iota_{M'}:M'\to M\oplus M'$ be the canonical inclusions
+\[
+\iota_M(m)=(m,0), \qquad \iota_{M'}(m')=(0,m'),
+\]
+and let $\pi_M:M\oplus M'\to M$, $\pi_{M'}:M\oplus M'\to M'$ be the canonical projections
+\[
+\pi_M(m,m')=m,\qquad \pi_{M'}(m,m')=m'.
+\]
+These satisfy the biproduct identities
+\[
+\pi_M\circ \iota_M=\Id_M,\quad \pi_{M'}\circ \iota_{M'}=\Id_{M'},\quad
+\pi_M\circ \iota_{M'}=0,\quad \pi_{M'}\circ \iota_M=0,
+\]
+and for all $(m,m')\in M\oplus M'$,
+\[
+\Id_{M\oplus M'}=\iota_M\circ \pi_M+\iota_{M'}\circ \pi_{M'}.
+\]
+
+\begin{enumerate}
+    \item \textbf{First isomorphism.}
+
+Define
+\[
+\Phi:\Hom_R(M\oplus M',N)\longrightarrow \Hom_R(M,N)\oplus \Hom_R(M',N),\qquad
+\Phi(f)=(f\circ \iota_M,\; f\circ \iota_{M'}).
+\]
+Define $\Psi$ in the opposite direction by
+\[
+\Psi:\Hom_R(M,N)\oplus \Hom_R(M',N)\longrightarrow \Hom_R(M\oplus M',N),
+\]
+\[
+\Psi(g,h)(m,m'):=g(m)+h(m').
+\]
+Both $\Phi$ and $\Psi$ are well-defined $R$-linear maps.
+
+We check that they are mutually inverse. For $f\in\Hom_R(M\oplus M',N)$ and $(m,m')\in M\oplus M'$,
+\[
+(\Psi\circ\Phi)(f)(m,m')
+=\Psi(f\circ\iota_M,\,f\circ\iota_{M'})(m,m')
+=(f\circ\iota_M)(m)+(f\circ\iota_{M'})(m')
+=f(m,0)+f(0,m').
+\]
+Since $(m,m')=(m,0)+(0,m')$ and $f$ is $R$-linear, we get
+\[
+(\Psi\circ\Phi)(f)(m,m')=f(m,m'),
+\]
+so $\Psi\circ\Phi=\Id$.
+
+Conversely, for $(g,h)\in \Hom_R(M,N)\oplus \Hom_R(M',N)$,
+\[
+(\Phi\circ\Psi)(g,h)=\bigl(\Psi(g,h)\circ \iota_M,\;\Psi(g,h)\circ \iota_{M'}\bigr).
+\]
+But
+\[
+\Psi(g,h)\circ \iota_M(m)=\Psi(g,h)(m,0)=g(m)+h(0)=g(m),\]
+\[
+\Psi(g,h)\circ \iota_{M'}(m')=\Psi(g,h)(0,m')=g(0)+h(m')=h(m'),
+\]
+hence $\Phi\circ\Psi=\Id$. Therefore $\Phi$ is an isomorphism with inverse $\Psi$, proving
+\[
+\Hom_R(M\oplus M',N)\cong \Hom_R(M,N)\oplus \Hom_R(M',N).
+\]
+
+\item \textbf{Second isomorphism.}
+
+Define
+\[
+\widetilde{\Phi}:\Hom_R(N,M\oplus M')\longrightarrow \Hom_R(N,M)\oplus \Hom_R(N,M'),\qquad
+\widetilde{\Phi}(f)=(\pi_M\circ f,\;\pi_{M'}\circ f).
+\]
+Define $\widetilde{\Psi}$ by
+\[
+\widetilde{\Psi}:\Hom_R(N,M)\oplus \Hom_R(N,M')\longrightarrow \Hom_R(N,M\oplus M'),
+\]
+\[
+\widetilde{\Psi}(u,v)(n):=\iota_M\bigl(u(n)\bigr)+\iota_{M'}\bigl(v(n)\bigr)
+=\bigl(u(n),v(n)\bigr).
+\]
+Again, these are well-defined $R$-linear maps.
+
+For $f\in\Hom_R(N,M\oplus M')$ and $n\in N$,
+\[
+(\widetilde{\Psi}\circ \widetilde{\Phi})(f)(n)
+=\widetilde{\Psi}(\pi_M f,\pi_{M'} f)(n)
+=\iota_M\bigl(\pi_M f(n)\bigr)+\iota_{M'}\bigl(\pi_{M'} f(n)\bigr)
+=(\iota_M\pi_M+\iota_{M'}\pi_{M'})f(n)
+=\Id_{M\oplus M'}(f(n))=f(n),
+\]
+so $\widetilde{\Psi}\circ \widetilde{\Phi}=\Id$.
+
+Conversely, for $(u,v)\in\Hom_R(N,M)\oplus \Hom_R(N,M')$ and $n\in N$,
+\[
+(\widetilde{\Phi}\circ \widetilde{\Psi})(u,v)
+=\bigl(\pi_M\circ \widetilde{\Psi}(u,v),\; \pi_{M'}\circ \widetilde{\Psi}(u,v)\bigr),
+\]
+and
+\[
+\pi_M\circ \widetilde{\Psi}(u,v)(n)=\pi_M(u(n),v(n))=u(n),\qquad
+\pi_{M'}\circ \widetilde{\Psi}(u,v)(n)=\pi_{M'}(u(n),v(n))=v(n),
+\]
+hence $\widetilde{\Phi}\circ \widetilde{\Psi}=\Id$. Therefore
+\[
+\Hom_R(N,M\oplus M')\cong \Hom_R(N,M)\oplus \Hom_R(N,M').
+\]
+\end{enumerate}
+% \medskip
+% \noindent\textbf{Naturality.}
+% Both isomorphisms are natural in each variable: for any morphisms
+% $\alpha:M\to M''$, $\beta:M'\to M'''$, $\gamma:N\to N'$, the corresponding squares of
+% Hom-sets commute because the constructions use only pre- and post-composition with the canonical
+% $\iota$'s and $\pi$'s, which are functorial.
+
+% This completes the proof.
+
+\end{proof}
+
+\begin{exercise}[6]
+For any finite $\Z-$module $G$, prove that
+\[
+\Hom_{\mathbb{Z}}(\mathbb{Z},G)\cong G,\qquad 
+\Hom_{\mathbb{Z}}(\mathbb{Z},\mathbb{Z})\cong\mathbb{Z},\qquad 
+\Hom_{\mathbb{Z}}(G,\mathbb{Z})=0.
+\]
+\end{exercise}
+
+\begin{proof}
+We work in the category of $\mathbb{Z}$-modules (i.e.\ abelian groups). Recall that a $\mathbb{Z}$-linear map is just a group homomorphism (written additively).
+
+\medskip
+\noindent\textbf{(1) $\Hom_{\mathbb{Z}}(\mathbb{Z},G)\cong G$.}
+
+Define
+\[
+\Phi:\Hom_{\mathbb{Z}}(\mathbb{Z},G)\longrightarrow G,\qquad \Phi(f):=f(1).
+\]
+\emph{Well-defined and $\mathbb{Z}$-linear:} For $f,g$ and $a\in\mathbb{Z}$,
+\[
+\Phi(f+g)=(f+g)(1)=f(1)+g(1)=\Phi(f)+\Phi(g),\qquad 
+\Phi(a f)=(a f)(1)=a\cdot f(1)=a\,\Phi(f).
+\]
+\emph{Bijective:} Given $x\in G$, define $f_x:\mathbb{Z}\to G$ by $f_x(n)=n x$. Then $f_x$ is a homomorphism and $\Phi(f_x)=x$. Conversely, if $f:\mathbb{Z}\to G$ is a homomorphism, then for all $n\in\mathbb{Z}$,
+\[
+f(n)=f(n\cdot 1)=n f(1),
+\]
+so $f=f_{f(1)}$. Hence $\Phi$ is a $\mathbb{Z}$-module isomorphism with inverse $x\mapsto f_x$.
+
+\medskip
+\noindent\textbf{(2) $\Hom_{\mathbb{Z}}(\mathbb{Z},\mathbb{Z})\cong\mathbb{Z}$.}
+
+Apply (1) with $G=\mathbb{Z}$. The isomorphism sends $f$ to $f(1)\in\mathbb{Z}$. Equivalently, every endomorphism $f:\mathbb{Z}\to\mathbb{Z}$ is multiplication by the integer $f(1)$:
+\[
+f(n)=n f(1),\qquad n\in\mathbb{Z}.
+\]
+Thus $\End_{\mathbb{Z}}(\mathbb{Z})\cong \mathbb{Z}$.
+
+\medskip
+\noindent\textbf{(3) $\Hom_{\mathbb{Z}}(G,\mathbb{Z})=0$}.
+
+Let $f:G\to\mathbb{Z}$ be a homomorphism. Then $\im(f)\le \mathbb{Z}$ is a finite subgroup (since $G$ is finite). The only finite subgroup of $(\mathbb{Z},+)$ is $\{0\}$. Hence $\im(f)=\{0\}$, so $f=0$. Therefore $\Hom_{\mathbb{Z}}(G,\mathbb{Z})=\{0\}$.
+
+% \medskip
+% \noindent\emph{Alternative argument for (3).} 
+% If $g\in G$ has finite order $m\ge1$, then
+% \[
+% m\,f(g)=f(mg)=f(0)=0.
+% \]
+% Since $\mathbb{Z}$ is torsion-free, this implies $f(g)=0$. As $G$ is generated by its torsion elements (indeed $G$ is finite), $f=0$.
+\end{proof}
+
+% \begin{exercise}[7]
+% Let $p, q$ be positive integers satifying $\gcd(p,q)=1$, prove that
+% \[
+% \Hom_{\mathbb{Z}}(\mathbb{Z}/p,\ \mathbb{Z}/q)=0.
+% \]
+% \end{exercise}
+\begin{exercise}[7]
+Let $p,q\in\Bbb Z_{>0}$ satisfy $\gcd(p,q)=1$. Prove that
+\[
+\Hom_{\Bbb Z}\!\left(\Bbb Z/p,\ \Bbb Z/q\right)=0.
+\]
+\end{exercise}
+
+\begin{proof}[Main proof (element-wise)]
+A homomorphism $f:\Bbb Z/p \to \Bbb Z/q$ is determined by the image of $\bar 1\in\Bbb Z/p$.
+Write $a:=f(\bar 1)\in \Bbb Z/q$. Because $p\cdot \bar 1=\bar 0$ in $\Bbb Z/p$, we have
+\[
+0=f(\bar 0)=f(p\cdot \bar 1)=p\cdot f(\bar 1)=p\cdot a\quad\text{in }\Bbb Z/q.
+\]
+Thus $p a\equiv 0 \pmod q$. Since $\gcd(p,q)=1$, there exist integers $u,v$ such that
+$up+vq=1$ (Bézout). Multiply this identity by $a$ in $\Bbb Z/q$ to obtain
+\[
+a=(up+vq)\,a = u\,(p a) + v\,(q a) \equiv u\cdot 0 + v\cdot 0 \equiv 0 \pmod q .
+\]
+Hence $a=0$ in $\Bbb Z/q$, so $f(\bar 1)=0$, which forces $f=0$. Therefore
+$\Hom_{\Bbb Z}(\Bbb Z/p,\Bbb Z/q)=\{0\}$.
+\end{proof}
+
+% \begin{proof}[Alt.\ proof 1 (torsion subgroup viewpoint)]
+% For any abelian group $A$ and integer $n\ge 1$, there is a canonical isomorphism
+% \[
+% \Hom_{\Bbb Z}(\Bbb Z/n,A)\ \cong\ A[n]:=\{x\in A:\ n x=0\},
+% \]
+% sending a homomorphism $\phi$ to $\phi(\bar 1)$. Applying this with $A=\Bbb Z/q$
+% and $n=p$, we get $\Hom_{\Bbb Z}(\Bbb Z/p,\Bbb Z/q)\cong (\Bbb Z/q)[p]$.
+% But $(\Bbb Z/q)[p]=0$ when $\gcd(p,q)=1$, since $p$ is invertible modulo $q$,
+% so $px\equiv 0\pmod q$ implies $x\equiv 0\pmod q$. Hence the Hom group is $0$.
+% \end{proof}
+
+\begin{proof}[Alt.\ proof]
+Consider 
+\[0\to \Bbb Z \xrightarrow{\times p} \Bbb Z \to \Bbb Z/p\to 0\]
+Apply $\Hom_{\Bbb Z}(-,\Bbb Z/q)$ to get an exact sequence
+\[
+0 \longrightarrow \Hom(\Bbb Z/p,\Bbb Z/q) \longrightarrow 
+\Hom(\Bbb Z,\Bbb Z/q) \xrightarrow{\ \times p\ } \Hom(\Bbb Z,\Bbb Z/q).
+\]
+Using $\Hom(\Bbb Z,\Bbb Z/q)\cong \Bbb Z/q$, the map “$\times p$” becomes
+multiplication by $p$ on $\Bbb Z/q$, which is an automorphism because
+$\gcd(p,q)=1$. Hence its kernel is $0$, so $\Hom(\Bbb Z/p,\Bbb Z/q)=0$.
+\end{proof}
+
+% \begin{remark}[Useful generalization]
+% For all positive integers $m,n$,
+% \[
+% \Hom_{\Bbb Z}(\Bbb Z/m,\Bbb Z/n)\ \cong\ (\Bbb Z/n)[m]\ \cong\ \Bbb Z/\gcd(m,n).
+% \]
+% In particular, $\Hom_{\Bbb Z}(\Bbb Z/p,\Bbb Z/q)=0$ whenever $\gcd(p,q)=1$.
+% \end{remark}
+
+% \begin{proof}
+% We give two standard arguments.
+
+% \medskip
+% \noindent\textbf{Method 1 (image of a generator).}
+% Any $\mathbb{Z}$-module homomorphism $f:\mathbb{Z}/p\to \mathbb{Z}/q$ is determined by the image of $1 \bmod p$:
+% \[
+% f(1\bmod p)=\overline{x}\in \mathbb{Z}/q.
+% \]
+% Because $p\cdot (1\bmod p)=0$ in $\mathbb{Z}/p$, we must have
+% \[
+% 0=f\bigl(p\cdot(1\bmod p)\bigr)=p\cdot f(1\bmod p)=p\cdot \overline{x}=\overline{p x}\in \mathbb{Z}/q.
+% \]
+% Thus $q\mid p x$ in $\mathbb{Z}$. Since $q$ is prime and $p\neq q$, $\gcd(p,q)=1$, so $q\mid x$. Hence $\overline{x}=0$ in $\mathbb{Z}/q$, and therefore $f=0$. This shows every homomorphism is zero and
+% \[
+% \Hom_{\mathbb{Z}}(\mathbb{Z}/p,\mathbb{Z}/q)=\{0\}.
+% \]
+
+% \medskip
+% \noindent\textbf{Method 2 (general formula $\Hom(\mathbb{Z}/n,\mathbb{Z}/m)$).}
+% For any $n,m\ge 1$ there is a natural identification
+% \[
+% \Hom_{\mathbb{Z}}(\mathbb{Z}/n,\mathbb{Z}/m)\;\cong\;\{\,\overline{y}\in \mathbb{Z}/m:\; n\overline{y}=0\,\},
+% \]
+% sending $f$ to $f(1\bmod n)$. The right-hand set is the $n$-torsion of $\mathbb{Z}/m$, which has size $\gcd(n,m)$. In particular, if $\gcd(n,m)=1$, then the only element is $0$. Taking $n=p$, $m=q$ with distinct primes gives $\gcd(p,q)=1$, hence the Hom-set is $0$.
+% \end{proof}
+
+\begin{exercise}[8]
+Compute $\Hom_{\mathbb{Z}}(\mathbb{Z}/p^m,\ \mathbb{Z}/p^n)$
+for a prime $p$ and $m,n \ge 1$.
+\end{exercise}
+% \begin{theorem}
+% Let $p$ be a prime and $m,n\ge 1$. Then
+% \[
+% \Hom_{\Z}(\Z/p^m,\ \Z/p^n)\ \cong\ \Z/p^{\min(m,n)}.
+% \]
+% The isomorphism is canonical (natural) in both variables.
+% \end{theorem}
+
+\begin{proof}[Proof 1]
+Any homomorphism $f:\Z/p^m\to \Z/p^n$ is determined by the image of $\bar 1\in \Z/p^m$.
+Write $x:=f(\bar 1)\in \Z/p^n$. Since $p^m\cdot \bar 1=\bar 0$ in $\Z/p^m$, we must have
+\[
+0=f(\bar 0)=f(p^m\cdot \bar 1)=p^m\cdot f(\bar 1)=p^m x\quad\text{in }\Z/p^n.
+\]
+Thus $x$ lies in the $p^m$-torsion of $\Z/p^n$, namely
+\[
+(\Z/p^n)[p^m]:=\{y\in \Z/p^n:\ p^m y=0\}.
+\]
+It is easy to identify this subgroup: 
+\[
+(\Z/p^n)[p^m]=
+\begin{cases}
+p^{\,n-m}\cdot (\Z/p^n) \cong \Z/p^m, & m\le n,\\[2pt]
+\Z/p^n, & m\ge n,
+\end{cases}
+\]
+so in all cases it is cyclic of order $p^{\min(m,n)}$. The assignment
+\[
+\Phi:\Hom_{\Z}(\Z/p^m,\Z/p^n)\longrightarrow (\Z/p^n)[p^m],\qquad
+\Phi(f)=f(\bar 1),
+\]
+is a group isomorphism: it is a homomorphism and bijective because 
+\begin{itemize}
+    \item every $x\in (\Z/p^n)[p^m]$
+defines a homomorphism $f_x$ by $f_x(\overline{k})=k x$.
+
+    \item two homomorphisms with the same value at $\bar 1$ coincide.
+\end{itemize}
+Therefore $\Hom_{\Z}(\Z/p^m,\Z/p^n)\cong (\Z/p^n)[p^m]\cong \Z/p^{\min(m,n)}$.
+
+\smallskip
+\emph{Explicit form of the isomorphism.}
+
+Let $r=\min(m,n)$. Define 
+\[
+\Psi:\Z/p^r \longrightarrow \Hom_{\Z}(\Z/p^m,\Z/p^n),\qquad
+\overline{t}\ \longmapsto\ f_t,
+\]
+where
+\[
+f_t(\overline{1}) \;=\; p^{\,n-r}\cdot \overline{t}\ \in \Z/p^n.
+\]
+Then $p^m f_t(\overline{1})=p^{m+n-r}\overline{t}=0$ in $\Z/p^n$ (since $m+n-r\ge n$),
+so $f_t$ is well-defined. One checks directly that $\Phi\circ \Psi=\operatorname{id}$ and
+$\Psi\circ \Phi=\operatorname{id}$, giving a concrete isomorphism
+$\Hom_{\Z}(\Z/p^m,\Z/p^n)\cong \Z/p^r$.
+\end{proof}
+
+\begin{proof}[Proof 2]
+Consider the short exact sequence
+\[
+0\longrightarrow \Z \xrightarrow{\ \times p^m\ } \Z \longrightarrow \Z/p^m \longrightarrow 0.
+\]
+Apply the left exact functor $\Hom_{\Z}(-,\Z/p^n)$ to obtain an exact sequence
+\[
+0 \longrightarrow \Hom(\Z/p^m,\Z/p^n)
+\longrightarrow \Hom(\Z,\Z/p^n) \xrightarrow{\ \times p^m\ } \Hom(\Z,\Z/p^n).
+\]
+Using $\Hom(\Z,\Z/p^n)\cong \Z/p^n$ (evaluation at $1$), the map labeled ${\times p^m}$
+identifies with multiplication by $p^m$ on $\Z/p^n$. Hence
+\[
+\Hom_{\Z}(\Z/p^m,\Z/p^n)\ \cong\ \ker\!\big(\times p^m:\Z/p^n\to \Z/p^n\big).
+\]
+The kernel of multiplication by $p^m$ on $\Z/p^n$ has size $p^{\min(m,n)}$ (and is the subgroup
+described in Proof~1), which is cyclic, thus isomorphic to $\Z/p^{\min(m,n)}$. This yields the result.
+\end{proof}
+
+% \begin{proposition}[Naturality]
+% With $r=\min(m,n)$, the identification
+% \[
+% \Hom_{\Z}(\Z/p^m,\Z/p^n)\ \xrightarrow{\ \cong\ }\ \Z/p^r
+% \]
+% is natural in both $m$ and $n$: if $\alpha:\Z/p^{m'}\to \Z/p^m$ and $\beta:\Z/p^n\to \Z/p^{n'}$
+% are the canonical maps induced by divisibility of exponents, then the square
+% \[
+% \begin{tikzpicture}[baseline=(current bounding box.center)]
+% \node (A) at (0,1.2) {$\Hom(\Z/p^m,\Z/p^n)$};
+% \node (B) at (5,1.2) {$\Hom(\Z/p^{m'},\Z/p^{n'})$};
+% \node (C) at (0,0) {$\Z/p^{\min(m,n)}$};
+% \node (D) at (5,0) {$\Z/p^{\min(m',n')}$};
+% \draw[->] (A) -- node[above] {$\beta\circ(-)\circ\alpha$} (B);
+% \draw[->] (A) -- node[left] {$\cong$} (C);
+% \draw[->] (B) -- node[right] {$\cong$} (D);
+% \draw[->] (C) -- node[below] {} (D);
+% \end{tikzpicture}
+% \]
+% commutes (the bottom arrow is the evident reduction map).
+% \end{proposition}
+
+% \begin{proof}
+% We work in the category of $\mathbb{Z}$-modules (abelian groups). Any homomorphism
+% $f:\mathbb{Z}/p^n\to \mathbb{Z}/p^n$ is determined by the image of the class $\overline{1}$ of $1$.
+% Define
+% \[
+% \Phi:\End_{\mathbb{Z}}(\mathbb{Z}/p^n)\longrightarrow \mathbb{Z}/p^n,\qquad 
+% \Phi(f):=f(\overline{1}).
+% \]
+% Because $p^n\cdot \overline{1}= \overline{0}$, we must have $p^n\cdot f(\overline{1})=\overline{0}$, which is automatic
+% in $\mathbb{Z}/p^n$; hence $\Phi$ indeed lands in $\mathbb{Z}/p^n$.
+
+% Conversely, for $a\in \mathbb{Z}/p^n$, define
+% \[
+% \Psi(a):\mathbb{Z}/p^n\longrightarrow \mathbb{Z}/p^n,\qquad 
+% \Psi(a)(\overline{x})=a\,\overline{x}=\overline{ax}.
+% \]
+% This is a $\mathbb{Z}$-linear map (indeed, multiplication by $a$).
+
+% \medskip
+% \noindent\emph{Bijectivity.}
+% For any $f$ and any $\overline{x}\in\mathbb{Z}/p^n$,
+% \[
+% f(\overline{x})=f(x\cdot \overline{1})=x\cdot f(\overline{1})=\overline{x}\,\Phi(f),
+% \]
+% so $f=\Psi(\Phi(f))$; thus $\Psi\circ\Phi=\Id$. On the other hand, 
+% $\Phi(\Psi(a))=\Psi(a)(\overline{1})=a$, so $\Phi\circ\Psi=\Id$. Hence
+% $\Phi$ and $\Psi$ are mutually inverse bijections.
+
+% \medskip
+% \noindent\emph{Ring structure.}
+% Endow $\End_{\mathbb{Z}}(\mathbb{Z}/p^n)$ with pointwise addition and composition.
+% Then for $f,g$,
+% \[
+% \Phi(f+g)=(f+g)(\overline{1})=f(\overline{1})+g(\overline{1})=\Phi(f)+\Phi(g),
+% \]
+% so $\Phi$ is additive. For composition, if we write $f=\Psi(a)$ and $g=\Psi(b)$, then
+% \[
+% (f\circ g)(\overline{1})=f\bigl(g(\overline{1})\bigr)=f(b)=ab\quad\text{in } \mathbb{Z}/p^n,
+% \]
+% hence $\Phi(f\circ g)=\Phi(f)\,\Phi(g)$. Therefore $\Phi$ is a ring isomorphism with inverse $\Psi$.
+% It follows that
+% \[
+% \End_{\mathbb{Z}}(\mathbb{Z}/p^n)\;\cong\; \mathbb{Z}/p^n
+% \]
+% as rings (with identity).
+
+% \medskip
+% \noindent\emph{Consequences (optional).}
+% Under this identification, an endomorphism is invertible iff its image $a\in\mathbb{Z}/p^n$ is a unit,
+% i.e.\ $\gcd(a,p)=1$. Thus
+% \[
+% \Aut_{\mathbb{Z}}(\mathbb{Z}/p^n)\;\cong\; (\mathbb{Z}/p^n)^{\times},
+% \quad
+% \bigl|(\mathbb{Z}/p^n)^{\times}\bigr|=\varphi(p^n)=p^{\,n-1}(p-1).
+% \]
+% Moreover, $\End_{\mathbb{Z}}(\mathbb{Z}/p^n)$ is a local ring with maximal ideal $p\,\mathbb{Z}/p^n$.
+% \end{proof}
+
+\begin{exercise}[9]
+Combine Exercises 5, 6, 7, and 8 to compute $\Hom_{\mathbb{Z}}(M,N)$ for arbitrary finitely generated $\mathbb{Z}$-modules $M$ and $N$.
+\end{exercise}
+
+\begin{proof}
+By the structure theorem for finitely generated abelian groups, there exist non–negative integers
+$r,s$ and exponents $a_{p,1}\le \cdots \le a_{p,t_p}$, $b_{p,1}\le \cdots \le b_{p,u_p}$ (all $\ge 1$),
+indexed by primes $p$, such that
+\[
+M \;\cong\; \mathbb{Z}^{\,r}\;\oplus\;\bigoplus_{p}\;\bigoplus_{i=1}^{t_p}\,\mathbb{Z}/p^{\,a_{p,i}}, 
+\qquad
+N \;\cong\; \mathbb{Z}^{\,s}\;\oplus\;\bigoplus_{p}\;\bigoplus_{j=1}^{u_p}\,\mathbb{Z}/p^{\,b_{p,j}}.
+\]
+Using Exercise 5 (additivity of $\Hom$ in each variable),
+\begin{align}
+\Hom_{\mathbb{Z}}(M,N)
+&\cong \Hom_{\mathbb{Z}}\!\Bigl(\mathbb{Z}^{\,r}\oplus \!\!\bigoplus_{p,i}\mathbb{Z}/p^{a_{p,i}},\,\;
+\mathbb{Z}^{\,s}\oplus \!\!\bigoplus_{q,j}\mathbb{Z}/q^{b_{q,j}}\Bigr)\\
+&\cong \Hom_{\mathbb{Z}}(\mathbb{Z}^{\,r},N)\;\oplus\;\bigoplus_{p,i}\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a_{p,i}},N).
+\end{align}
+We now compute the summands using Exercises 6–8:
+
+\smallskip
+\emph{(i) Free-to-any:} By Exercise 6, $\Hom_{\mathbb{Z}}(\mathbb{Z},-)\cong \mathrm{id}$, hence
+\[
+\Hom_{\mathbb{Z}}(\mathbb{Z}^{\,r},N)\cong N^{\,r}.
+\]
+With the above decomposition of $N$, this is
+\begin{equation}
+    N^{\,r}\;\cong\;(\mathbb{Z}^{\,s})^{r}\;\oplus\;\bigoplus_{p,j}(\mathbb{Z}/p^{b_{p,j}})^{r}
+\;\cong\;\mathbb{Z}^{\,rs}\;\oplus\;\bigoplus_{p,j}(\mathbb{Z}/p^{b_{p,j}})^{r}.    
+\end{equation}
+
+
+\smallskip
+\emph{(ii) Torsion-to-free:} By Exercise 6 again (or “finite-to-$\mathbb{Z}$”),
+\[
+\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a},\,\mathbb{Z}^{\,s})=0.
+\]
+
+\smallskip
+\emph{(iii) Torsion-to-torsion, distinct primes:} By Exercise 7,
+\[
+\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a},\,\mathbb{Z}/q^{b})=0\qquad (p\neq q).
+\]
+
+\smallskip
+\emph{(iv) $p$-primary to $p$-primary:} By Exercise 8 (and its obvious extension from endomorphisms),
+\[
+\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a},\,\mathbb{Z}/p^{b})
+\;\cong\;\mathbb{Z}/p^{\,\min(a,b)}.
+\]
+
+Putting (ii)–(iv) together, we get for each fixed prime $p$,
+\begin{equation}
+\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a_{p,i}},\,N)
+\;\cong\;\bigoplus_{j=1}^{u_p}\Hom_{\mathbb{Z}}(\mathbb{Z}/p^{a_{p,i}},\,\mathbb{Z}/p^{b_{p,j}})
+\;\cong\;\bigoplus_{j=1}^{u_p}\mathbb{Z}/p^{\,\min(a_{p,i},\,b_{p,j})}.
+\end{equation}
+Finally, from $(2),(3),(4)$, we obtain a canonical decomposition
+\[
+\Hom_{\mathbb{Z}}(M,N)
+\;\cong\;
+\mathbb{Z}^{\,rs}
+\;\oplus\;
+\bigoplus_{p}\ \bigoplus_{j=1}^{u_p}\,(\mathbb{Z}/p^{b_{p,j}})^{\,r}
+\;\oplus\;
+\bigoplus_{p}\ \bigoplus_{i=1}^{t_p}\ \bigoplus_{j=1}^{u_p}\ \mathbb{Z}/p^{\,\min(a_{p,i},\,b_{p,j})}
+\]
+which expresses $\Hom_{\mathbb{Z}}(M,N)$ entirely in terms of the invariant factors (or elementary divisors) of $M$ and $N$.
+
+% \medskip
+% \noindent\emph{Conceptual reformulation.}
+% Equivalently, for each prime $p$,
+% \[
+% \Hom_{\mathbb{Z}}(M,N)_p
+% \;\cong\;
+% \Hom_{\mathbb{Z}}\bigl(M_{\mathrm{tf}},\,N\bigr)_p
+% \ \oplus\ 
+% \Hom_{\mathbb{Z}}\bigl(M[p^\infty],\,N[p^\infty]\bigr),
+% \]
+% where $M_{\mathrm{tf}}\cong\mathbb{Z}^{\,r}$ is the torsion-free part and
+% $M[p^\infty]=\bigoplus_i \mathbb{Z}/p^{a_{p,i}}$, $N[p^\infty]=\bigoplus_j \mathbb{Z}/p^{b_{p,j}}$ are the $p$-primary parts; the above calculation then gives
+% $\Hom_{\mathbb{Z}}(M[p^\infty],N[p^\infty])\cong \bigoplus_{i,j}\mathbb{Z}/p^{\min(a_{p,i},b_{p,j})}$ and
+% $\Hom_{\mathbb{Z}}(\mathbb{Z}^{\,r},N)\cong N^{\,r}$.
+\end{proof}
+
+\begin{exercise}[10]
+Let $M$, $N$, and $P$ be modules over a commutative ring $R$. Prove the natural isomorphisms
+\[
+(M\oplus N)\otimes_R P\cong (M\otimes_R P)\oplus (N\otimes_R P),\qquad
+M\otimes_R (N\oplus P)\cong (M\otimes_R N)\oplus (M\otimes_R P).
+\]
+\end{exercise}
+
+\begin{proof}
+We prove the first isomorphism by universal properties and then obtain the second by a similar argument.
+
+\medskip
+\noindent\textbf{First isomorphism.}
+
+Let $\iota_M:M\to M\oplus N$, $\iota_N:N\to M\oplus N$ be the canonical inclusions and
+$\pi_M:M\oplus N\to M$, $\pi_N:M\oplus N\to N$ the projections. Consider the $R$-bilinear map
+\[
+\beta:(M\oplus N)\times P\longrightarrow (M\otimes_R P)\oplus (N\otimes_R P),\qquad
+\beta\bigl((m,n),\,p\bigr):=\bigl(m\otimes p,\ n\otimes p\bigr).
+\]
+It is $R$-balanced because for $r\in R$,
+\[
+\beta\bigl((m,n)r,\,p\bigr)=\beta\bigl((mr,nr),p\bigr)=(mr\otimes p,\ nr\otimes p)=(m\otimes rp,\ n\otimes rp)=\beta\bigl((m,n),\,rp\bigr).
+\]
+Hence, by the universal property of the tensor product, there exists a unique $R$-linear map
+\[
+\Phi:(M\oplus N)\otimes_R P\longrightarrow (M\otimes_R P)\oplus (N\otimes_R P)
+\]
+such that $\Phi\bigl((m,n)\otimes p\bigr)=\bigl(m\otimes p,\ n\otimes p\bigr)$ for all $m,n,p$.
+
+Define the $R$-linear map in the opposite direction
+\[
+\Psi:(M\otimes_R P)\oplus (N\otimes_R P)\longrightarrow (M\oplus N)\otimes_R P
+\]
+by
+\[
+\Psi(x,y):=(\iota_M\otimes \Id_P)(x)+(\iota_N\otimes \Id_P)(y).
+\]
+Explicitly, on pure tensors,
+\[
+\Psi\bigl(m\otimes p,\ 0\bigr)=(m,0)\otimes p,\qquad
+\Psi\bigl(0,\ n\otimes p\bigr)=(0,n)\otimes p,
+\]
+and extend $R$-linearly.
+
+We verify that $\Phi$ and $\Psi$ are mutual inverses.
+On simple tensors,
+\[
+(\Psi\circ \Phi)\bigl((m,n)\otimes p\bigr)
+=\Psi\bigl(m\otimes p,\ n\otimes p\bigr)
+=(m,0)\otimes p+(0,n)\otimes p
+=(m,n)\otimes p.
+\]
+Since simple tensors generate $(M\oplus N)\otimes_R P$, it follows that $\Psi\circ\Phi=\Id$.
+
+Conversely, on generators of the direct sum $(M\otimes_R P)\oplus (N\otimes_R P)$,
+\[
+(\Phi\circ \Psi)\bigl(m\otimes p,\ 0\bigr)
+=\Phi\bigl((m,0)\otimes p\bigr)
+=\bigl(m\otimes p,\ 0\bigr),
+\qquad
+(\Phi\circ \Psi)\bigl(0,\ n\otimes p\bigr)
+=\Phi\bigl((0,n)\otimes p\bigr)
+=\bigl(0,\ n\otimes p\bigr),
+\]
+and by linearity $\Phi\circ\Psi=\Id$. Hence
+\[
+(M\oplus N)\otimes_R P\ \cong\ (M\otimes_R P)\oplus (N\otimes_R P).
+\]
+
+\medskip
+\noindent\textbf{Second isomorphism.}
+
+Let $j_N:N\to N\oplus P$, $j_P:P\to N\oplus P$ be the inclusions and define the balanced map
+\[
+\gamma: M\times (N\oplus P)\longrightarrow (M\otimes_R N)\oplus (M\otimes_R P),\qquad
+\gamma\bigl(m,(n,p)\bigr):=\bigl(m\otimes n,\ m\otimes p\bigr).
+\]
+As before, $\gamma$ is $R$-balanced, so there is a unique $R$-linear map
+\[
+\Theta: M\otimes_R (N\oplus P)\longrightarrow (M\otimes_R N)\oplus (M\otimes_R P)
+\]
+with $\Theta\bigl(m\otimes (n,p)\bigr)=\bigl(m\otimes n,\ m\otimes p\bigr)$.
+
+Define
+\[
+\Upsilon:(M\otimes_R N)\oplus (M\otimes_R P)\longrightarrow M\otimes_R (N\oplus P),
+\qquad
+\Upsilon(x,y):=(\Id_M\otimes j_N)(x)+(\Id_M\otimes j_P)(y).
+\]
+On pure tensors, $\Upsilon(m\otimes n,0)=m\otimes (n,0)$ and $\Upsilon(0,m\otimes p)=m\otimes (0,p)$.
+A calculation identical to the first part shows $\Upsilon\circ \Theta=\Id$ and $\Theta\circ \Upsilon=\Id$.
+Therefore,
+\[
+M\otimes_R (N\oplus P)\ \cong\ (M\otimes_R N)\oplus (M\otimes_R P).
+\]
+
+% \medskip
+% \noindent\textbf{Naturality.}
+% Both isomorphisms are natural in each variable: for any $R$-linear maps $f:M\to M'$, $g:N\to N'$, $h:P\to P'$,
+% the evident squares commute because the constructions use only the canonical inclusions, projections, and functoriality of $-\otimes_R-$.
+
+% This completes the proof.
+\end{proof}
+
+\begin{exercise}[11]
+Let $G$ and $H$ be finite abelian groups whose orders are coprime. Prove that
+\[
+G\otimes_{\mathbb{Z}} H=0.
+\]
+\end{exercise}
+
+\begin{proof}
+% \textbf{Method 1 (annihilators and Bézout).}
+Let $|G|=m$ and $|H|=n$ with $\gcd(m,n)=1$. Then $m g=0$ for every $g\in G$ and $n h=0$ for every $h\in H$.
+For any pure tensor $g\otimes h\in G\otimes_{\mathbb{Z}} H$ we have
+\[
+m\,(g\otimes h)=(m g)\otimes h=0,\qquad
+n\,(g\otimes h)=g\otimes (n h)=0.
+\]
+Since $\gcd(m,n)=1$, then $\exists ~a,b\in\mathbb{Z}$ with $am+bn=1$. Then
+\[
+g\otimes h
+=(am+bn)\,(g\otimes h)
+=a\underbrace{m\,(g\otimes h)}_{=\,0}+b\underbrace{n\,(g\otimes h)}_{=\,0}
+=0.
+\]
+Thus every pure tensor is $0$, hence the whole tensor product is $0$:
+\[
+G\otimes_{\mathbb{Z}} H=0.
+\]
+
+% \medskip
+% \textbf{Method 2 (primary decomposition).}
+% By the structure theorem, write $G=\bigoplus_{p} G_{(p)}$ and $H=\bigoplus_{q} H_{(q)}$ as direct sums of
+% their $p$-primary components (only finitely many nonzero). Then
+% \[
+% G\otimes_{\mathbb{Z}} H
+% \cong \Bigl(\bigoplus_{p} G_{(p)}\Bigr)\otimes \Bigl(\bigoplus_{q} H_{(q)}\Bigr)
+% \cong \bigoplus_{p,q}\, G_{(p)}\otimes H_{(q)}.
+% \]
+% If $p\ne q$, then $G_{(p)}$ is killed by a power of $p$ and $H_{(q)}$ is killed by a power of $q$.
+% As above, coprimality gives $G_{(p)}\otimes H_{(q)}=0$. If $\gcd(|G|,|H|)=1$, no prime $p$ occurs in both,
+% so every summand is $0$, hence $G\otimes_{\mathbb{Z}} H=0$.
+
+% \medskip
+% Either method proves the claim.
+\end{proof}
+
+\begin{exercise}[12]
+Compute $\mathbb{Z}/p^m\otimes_{\mathbb{Z}}\mathbb{Z}/p^n$ for a prime $p$ and integers $m,n\ge 1$.
+\end{exercise}
+
+\begin{proof}
+Set $r=\min(m,n)$. We will show that
+\[
+\mathbb{Z}/p^m\ \otimes_{\mathbb{Z}}\ \mathbb{Z}/p^n \;\cong\; \mathbb{Z}/p^{\,r}.
+\]
+
+Define a map on pure tensors by
+\[
+\Phi:\ (\mathbb{Z}/p^m)\otimes (\mathbb{Z}/p^n)\longrightarrow \mathbb{Z}/p^{\,r},\qquad
+\Phi(\overline{a}\otimes \overline{b})=\overline{ab}\ \ (\text{mod }p^{\,r}).
+\]
+\emph{Well-defined:} If $\overline{a}=\overline{a'}$ in $\mathbb{Z}/p^m$, then $a'=a+p^m u$ and
+\[
+\overline{a'b}=\overline{ab+p^mub}=\overline{ab}\quad\text{in }\mathbb{Z}/p^{\,r},
+\]
+since $r\le m$ implies $p^mub$ is divisible by $p^{\,r}$. Similarly for the second factor. Hence $\Phi$ is a well-defined $\mathbb{Z}$-bilinear map, and by the universal property it induces the displayed homomorphism.
+
+\smallskip
+\emph{Surjectivity:} $\Phi(\overline{1}\otimes\overline{1})=\overline{1}$, so $\Phi$ is surjective.
+
+\smallskip
+\emph{Construct an inverse:} First note that $p^{\,r}$ annihilates the tensor product:
+for any $\overline{a}\otimes\overline{b}$,
+\[
+p^{\,r}(\overline{a}\otimes\overline{b})=\overline{a}\otimes p^{\,r}\overline{b}=0
+\quad\text{since }r\le n\text{ and }p^{\,r}\overline{b}=0\text{ in }\mathbb{Z}/p^n.
+\]
+Thus the element $u:=\overline{1}\otimes\overline{1}$ has order dividing $p^{\,r}$, and we may define
+\[
+\Psi:\ \mathbb{Z}/p^{\,r}\longrightarrow (\mathbb{Z}/p^m)\otimes(\mathbb{Z}/p^n),\qquad
+\Psi(\overline{c})=c\,u=c\,(\overline{1}\otimes\overline{1}).
+\]
+This is well-defined because $p^{\,r}\,u=0$.
+
+\smallskip
+\emph{Check inverses:} For $\overline{c}\in\mathbb{Z}/p^{\,r}$,
+\[
+(\Phi\circ\Psi)(\overline{c})=\Phi\bigl(c(\overline{1}\otimes\overline{1})\bigr)
+=c\,\Phi(\overline{1}\otimes\overline{1})=\overline{c}.
+\]
+For a pure tensor $\overline{a}\otimes\overline{b}$,
+\[
+(\Psi\circ\Phi)(\overline{a}\otimes\overline{b})
+=\Psi(\overline{ab})
+=ab\,(\overline{1}\otimes\overline{1})
+=a\bigl(\overline{1}\otimes b\,\overline{1}\bigr)
+=a\bigl(\overline{1}\otimes \overline{b}\bigr)
+=\overline{a}\otimes \overline{b},
+\]
+using bilinearity and that $\overline{b}=b\,\overline{1}$ in $\mathbb{Z}/p^n$. Hence $\Phi$ and $\Psi$ are mutually inverse isomorphisms, proving
+\[
+\mathbb{Z}/p^m\otimes_{\mathbb{Z}}\mathbb{Z}/p^n\ \cong\ \mathbb{Z}/p^{\,\min(m,n)}.
+\]
+
+% \medskip
+% \noindent\textbf{Method 2 (exact sequence / cokernel computation).}
+% Consider the short exact sequence
+% \[
+% 0\longrightarrow \mathbb{Z}\xrightarrow{\;p^m\;}\mathbb{Z}\longrightarrow \mathbb{Z}/p^m\longrightarrow 0.
+% \]
+% Tensor with $\mathbb{Z}/p^n$ over $\mathbb{Z}$ to obtain an exact sequence
+% \[
+% \mathbb{Z}/p^n \xrightarrow{\;p^m\;}\mathbb{Z}/p^n \longrightarrow
+% \mathbb{Z}/p^m\otimes_{\mathbb{Z}}\mathbb{Z}/p^n \longrightarrow 0,
+% \]
+% since $\Tor_1^{\mathbb{Z}}(\mathbb{Z}/p^m,\mathbb{Z}/p^n)\cong \ker(p^m:\mathbb{Z}/p^n\to \mathbb{Z}/p^n)$ is not needed for the cokernel description. Thus
+% \[
+% \mathbb{Z}/p^m\otimes_{\mathbb{Z}}\mathbb{Z}/p^n \;\cong\; \mathrm{coker}\bigl(p^m:\mathbb{Z}/p^n\to \mathbb{Z}/p^n\bigr)
+% \;\cong\; (\mathbb{Z}/p^n)\big/\bigl(p^m(\mathbb{Z}/p^n)\bigr).
+% \]
+% If $m\le n$, then $p^m(\mathbb{Z}/p^n)\cong p^m\mathbb{Z}/p^n\cong p^m\mathbb{Z}/p^n$ has size $p^{\,n-m}$, so the quotient has size $p^{\,m}$ and is cyclic $\cong \mathbb{Z}/p^{\,m}$. If $n<m$, the map $p^m$ is $0$, so the cokernel is $\mathbb{Z}/p^n$. In both cases the result is $\mathbb{Z}/p^{\,\min(m,n)}$.
+
+% \medskip
+% Therefore,
+% \[
+% \boxed{\ \ \mathbb{Z}/p^m\otimes_{\mathbb{Z}}\mathbb{Z}/p^n\ \cong\ \mathbb{Z}/p^{\,\min(m,n)}\ \ }.
+% \]
+\end{proof}
+
+\begin{exercise}[13]
+Combine Exercises 10, 11, and 12 to compute $M\otimes_{\mathbb{Z}}N$ for arbitrary finitely generated $\mathbb{Z}$-modules $M$ and $N$.
+\end{exercise}
+
+\begin{proof}
+By the structure theorem for finitely generated abelian groups, there are non–negative integers
+$r,s$ and, for each prime $p$, integers
+\[
+1\le a_{p,1}\le\cdots\le a_{p,t_p},\qquad
+1\le b_{p,1}\le\cdots\le b_{p,u_p},
+\]
+such that
+\[
+M\ \cong\ \mathbb{Z}^{\,r}\ \oplus\ \bigoplus_{p}\ \bigoplus_{i=1}^{t_p}\,\mathbb{Z}/p^{\,a_{p,i}},
+\qquad
+N\ \cong\ \mathbb{Z}^{\,s}\ \oplus\ \bigoplus_{p}\ \bigoplus_{j=1}^{u_p}\,\mathbb{Z}/p^{\,b_{p,j}}.
+\]
+
+By Exercise~10 (tensor distributes over direct sums) we have
+\[
+M\otimes_{\mathbb{Z}} N
+\ \cong\
+\bigl(\mathbb{Z}^{\,r}\oplus M_{\mathrm{tor}}\bigr)\otimes
+\bigl(\mathbb{Z}^{\,s}\oplus N_{\mathrm{tor}}\bigr)
+\ \cong\
+(\mathbb{Z}^{\,r}\otimes \mathbb{Z}^{\,s})
+\ \oplus\ 
+(\mathbb{Z}^{\,r}\otimes N_{\mathrm{tor}})
+\ \oplus\ 
+(M_{\mathrm{tor}}\otimes \mathbb{Z}^{\,s})
+\ \oplus\
+(M_{\mathrm{tor}}\otimes N_{\mathrm{tor}}),
+\]
+where
+\[
+M_{\mathrm{tor}}=\bigoplus_{p,i}\mathbb{Z}/p^{a_{p,i}},
+\qquad
+N_{\mathrm{tor}}=\bigoplus_{p,j}\mathbb{Z}/p^{b_{p,j}}.
+\]
+
+We now compute each summand.
+
+\smallskip
+\emph{(1) Free $\otimes$ free.}
+Since $\mathbb{Z}\otimes_{\mathbb{Z}} \mathbb{Z}\cong\mathbb{Z}$ and tensor distributes,
+\[
+\mathbb{Z}^{\,r}\otimes \mathbb{Z}^{\,s}\ \cong\ \mathbb{Z}^{\,rs}.
+\]
+
+\smallskip
+\emph{(2) Free $\otimes$ torsion and torsion $\otimes$ free.}
+Because $\mathbb{Z}\otimes_{\mathbb{Z}}A\cong A$ for any abelian group $A$,
+\[
+\mathbb{Z}^{\,r}\otimes N_{\mathrm{tor}}
+\ \cong\
+\bigoplus_{p,j} (\mathbb{Z}\otimes \mathbb{Z}/p^{b_{p,j}})^{\,r}
+\ \cong\
+\bigoplus_{p,j} (\mathbb{Z}/p^{b_{p,j}})^{\,r},
+\]
+and similarly
+\[
+M_{\mathrm{tor}}\otimes \mathbb{Z}^{\,s}
+\ \cong\
+\bigoplus_{p,i} (\mathbb{Z}/p^{a_{p,i}})^{\,s}.
+\]
+
+\smallskip
+\emph{(3) Torsion $\otimes$ torsion.}
+By Exercise~11, if $p\ne q$ then
+$\mathbb{Z}/p^{a}\otimes \mathbb{Z}/q^{b}=0$ (orders coprime).
+By Exercise~12, for the same prime $p$,
+\[
+\mathbb{Z}/p^{a}\ \otimes\ \mathbb{Z}/p^{b}\ \cong\ \mathbb{Z}/p^{\,\min(a,b)}.
+\]
+Hence
+\[
+M_{\mathrm{tor}}\otimes N_{\mathrm{tor}}
+\ \cong\
+\bigoplus_{p}\ \bigoplus_{i=1}^{t_p}\ \bigoplus_{j=1}^{u_p}\ \mathbb{Z}/p^{\,\min(a_{p,i},\,b_{p,j})}.
+\]
+
+Collecting (1)–(3), we obtain a canonical decomposition
+\[
+M\otimes_{\mathbb{Z}} N\ \cong\
+\mathbb{Z}^{\,rs}
+\ \oplus\
+\Bigl(\ \bigoplus_{p,j} (\mathbb{Z}/p^{b_{p,j}})^{\,r}\ \Bigr)
+\ \oplus\
+\Bigl(\ \bigoplus_{p,i} (\mathbb{Z}/p^{a_{p,i}})^{\,s}\ \Bigr)
+\ \oplus\
+\Bigl(\ \bigoplus_{p}\ \bigoplus_{i=1}^{t_p}\ \bigoplus_{j=1}^{u_p}\ \mathbb{Z}/p^{\,\min(a_{p,i},\,b_{p,j})}\ \Bigr)
+\]
+Equivalently, writing $M\cong \mathbb{Z}^{\,r}\oplus \bigoplus_p M_{(p)}$ and
+$N\cong \mathbb{Z}^{\,s}\oplus \bigoplus_p N_{(p)}$ for the $p$-primary parts,
+\[
+M\otimes N\ \cong\ \mathbb{Z}^{\,rs}\ \oplus\ \bigoplus_p \Bigl( M_{(p)}^{\,\oplus s}\ \oplus\ N_{(p)}^{\,\oplus r}\ \oplus\ (M_{(p)}\otimes N_{(p)}) \Bigr),
+\]
+with $M_{(p)}\otimes N_{(p)}\cong \bigoplus_{i,j}\mathbb{Z}/p^{\,\min(a_{p,i},b_{p,j})}$ as above.
+\end{proof}
+
+\begin{exercise}[14]
+Let $\alpha: R\to R'$ be a ring homomorphism. Then every $R'$-module $M$ can be viewed as an $R$-module via
+\[
+a\cdot x=\alpha(a)\,x\qquad(a\in R,\ x\in M).
+\]
+Show that if $\alpha$ is not injective, then every nonzero $R'$-module is \emph{not} a free $R$-module. (Concrete hint: take $\alpha$ to be the natural projection $\mathbb{Z}\twoheadrightarrow \mathbb{Z}/n$.)
+\end{exercise}
+
+\begin{proof}
+Let $K=\ker(\alpha)\neq 0$ (non-injectivity). For any $x\in M$ and $k\in K$ we have
+\[
+k\cdot x=\alpha(k)\,x=0\cdot x=0,
+\]
+so \emph{every} element of $K$ annihilates \emph{every} element of $M$. Equivalently,
+\[
+K\cdot M=0\qquad\text{(as $R$-module)}.
+\]
+
+We claim that no nonzero $R$-module with this property can be free. Indeed, we use:
+
+\medskip
+\noindent\textbf{Lemma (freeness $\Rightarrow$ faithful action).}
+If $F$ is a nonzero free $R$-module, then the natural action of $R$ on $F$ is faithful; i.e.,
+\[
+r\cdot F=0 \ \Longrightarrow\ r=0.
+\]
+\emph{Proof of lemma.}
+Write $F\cong R^{(I)}$ for some nonempty index set $I$. Let $e_j\in R^{(I)}$ be the $j$-th basis vector
+(with $1$ in the $j$-th component and $0$ elsewhere). If $r\in R$ acts as $0$ on $F$, then in particular
+$r\cdot e_j=0$ for each $j$. But $r\cdot e_j$ has $r$ in the $j$-th component and $0$ elsewhere, hence
+$r=0$. \qed
+
+\medskip
+Return to $M$. If $M\neq 0$ were free as an $R$-module, then by the lemma the $R$-action would be faithful; 
+but $K\neq 0$ acts by $0$ on $M$, contradicting faithfulness. Therefore no nonzero $R'$-module is free as
+an $R$-module when $\alpha$ is not injective.
+
+\medskip
+\noindent\textbf{Concrete example.}
+Let $\alpha:\mathbb{Z}\twoheadrightarrow \mathbb{Z}/n$ be the quotient map. Then
+$K=\ker\alpha=n\mathbb{Z}\neq 0$ and for any nonzero $\mathbb{Z}/n$-module (equivalently, any nonzero
+abelian group killed by $n$), we have $n\cdot M=0$. If $M$ were a free $\mathbb{Z}$-module, it would be
+isomorphic to $\mathbb{Z}^{(I)}$ with $I\neq\varnothing$, but $n$ does not annihilate $\mathbb{Z}^{(I)}$
+unless $n=0$, a contradiction. Hence $M$ is not free over $\mathbb{Z}$.
+\end{proof}
+
+% \begin{exercise}[15]
+% Let $U$ and $V$ be finite-dimensional vector spaces over a field $K$ with bases $\{u_1,\dots,u_m\}$ and $\{v_1,\dots,v_n\}$, respectively. Prove that
+% \[
+% \mathcal{B}\;=\;\{\,u_i\otimes v_j:\ 1\le i\le m,\ 1\le j\le n\,\}
+% \]
+% is a basis of $U\otimes_K V$.
+% \end{exercise}
+
+% \begin{proof}
+% We show that $\mathcal{B}$ spans $U\otimes_K V$ and is linearly independent.
+
+% \medskip
+% \noindent\emph{Spanning.}
+% It suffices to express an arbitrary pure tensor $u\otimes v$ as a linear combination of elements of $\mathcal{B}$, since tensors are finite sums of pure tensors. Write
+% \[
+% u=\sum_{i=1}^m a_i\,u_i,\qquad v=\sum_{j=1}^n b_j\,v_j,\qquad (a_i,b_j\in K).
+% \]
+% By the bilinearity of $\otimes$,
+% \[
+% u\otimes v
+% =\Bigl(\sum_{i=1}^m a_i u_i\Bigr)\otimes\Bigl(\sum_{j=1}^n b_j v_j\Bigr)
+% =\sum_{i=1}^m\sum_{j=1}^n a_i b_j\,(u_i\otimes v_j).
+% \]
+% Hence every pure tensor is a $K$-linear combination of the $u_i\otimes v_j$, and so $\mathcal{B}$ spans $U\otimes_K V$.
+
+% \medskip
+% \noindent\emph{Linear independence.}
+% Let $\{u_1^*,\dots,u_m^*\}\subset U^*$ and $\{v_1^*,\dots,v_n^*\}\subset V^*$ be the dual bases, so that
+% \[
+% u_i^*(u_{i'})=\delta_{i,i'},\qquad v_j^*(v_{j'})=\delta_{j,j'}.
+% \]
+% Suppose
+% \[
+% \sum_{i=1}^m\sum_{j=1}^n c_{ij}\,(u_i\otimes v_j)=0\qquad\text{in }U\otimes_K V
+% \]
+% for some scalars $c_{ij}\in K$. For any $f\in U^*$ and $g\in V^*$ there is a unique linear map
+% \[
+% f\otimes g:U\otimes_K V\longrightarrow K
+% \]
+% characterized on pure tensors by $(f\otimes g)(u\otimes v)=f(u)\,g(v)$ and extended linearly.
+% Applying $u_{i_0}^*\otimes v_{j_0}^*$ to the displayed relation, we get
+% \[
+% 0=(u_{i_0}^*\otimes v_{j_0}^*)\!\left(\sum_{i,j} c_{ij}\,u_i\otimes v_j\right)
+% =\sum_{i,j} c_{ij}\,u_{i_0}^*(u_i)\,v_{j_0}^*(v_j)
+% =\sum_{i,j} c_{ij}\,\delta_{i_0,i}\,\delta_{j_0,j}
+% =c_{i_0 j_0}.
+% \]
+% Since $(i_0,j_0)$ was arbitrary, all $c_{ij}=0$. Thus the family $\mathcal{B}$ is linearly independent.
+
+% \medskip
+% Having shown that $\mathcal{B}$ both spans and is linearly independent, it is a basis of $U\otimes_K V$. In particular,
+% \[
+% \dim_K(U\otimes_K V)=|\mathcal{B}|=mn=\dim_K U\cdot \dim_K V.
+% \]\qedhere
+% \end{proof}
+
+% \begin{exercise}[16]
+% Let $V$ be an $n$-dimensional vector space over $K$, and let $f: V\to V$ be linear. Set
+% \[
+% \alpha_r(f)=\Tr(\wedge^r f),\qquad\text{where } \wedge^r f:\wedge^r V\to\wedge^r V.
+% \]
+% Then
+% \[
+% \alpha_0(f)=1,\quad \alpha_1(f)=\Tr(f),\quad \alpha_n(f)=\det(f),\quad \alpha_r(f)=0\ \ (r>n).
+% \]
+% Prove that
+% \[
+% \det(\Id_V+f)=\sum_{r\ge 0}\alpha_r(f).
+% \]
+% Express $\alpha_r(f)$ in terms of the coefficients of the characteristic polynomial of $f$.
+% \end{exercise}
+
+% \begin{proof}
+% The identities $\alpha_0(f)=1$, $\alpha_r(f)=0$ for $r>n$, and $\alpha_n(f)=\det(f)$ are immediate:
+% $\wedge^0V\cong K$ with $\wedge^0f=\Id_K$, $\wedge^rV=0$ for $r>n$, and
+% $\wedge^n f$ acts on $\wedge^n V\cong K$ by multiplication with $\det(f)$. Also $\alpha_1(f)=\Tr(f)$ since $\wedge^1f=f$.
+
+% \medskip
+% \noindent\emph{Key identity.} We will show the stronger generating-function identity
+% \begin{equation}\label{eq:GF}
+% \det(\Id_V+t\,f)\;=\;\sum_{r=0}^n t^r\,\alpha_r(f)\qquad(\text{polynomial in }t).
+% \end{equation}
+% Setting $t=1$ yields the desired formula $\det(\Id_V+f)=\sum_{r\ge0}\alpha_r(f)$.
+
+% \smallskip
+% \emph{Reduction to the algebraic closure.}
+% Both sides of \eqref{eq:GF} are polynomials in the matrix entries of $f$ with coefficients in $K$.
+% Hence it suffices to prove \eqref{eq:GF} after extending scalars to an algebraic closure $\overline K$
+% (since a polynomial identity over $\overline K$ with coefficients in $K$ that holds for all $f$ over $\overline K$
+% already holds over $K$). Thus we may assume $K$ is algebraically closed.
+
+% \smallskip
+% \emph{Triangular form.}
+% Over an algebraically closed field, $f$ admits an upper triangular matrix $A$ in some basis
+% (Schur/triangularization). Let $\lambda_1,\dots,\lambda_n\in K$ be the diagonal entries of $A$, i.e.\ the eigenvalues of $f$ (with multiplicity). Then
+% \[
+% \det(\Id_V+t\,f)=\det(I_n+tA)=\prod_{i=1}^n (1+t\lambda_i)
+% =\sum_{r=0}^n t^r\,e_r(\lambda_1,\dots,\lambda_n),
+% \]
+% where $e_r$ denotes the $r$-th elementary symmetric polynomial.
+
+% \smallskip
+% \emph{Trace on exterior powers.}
+% In the induced basis of $\wedge^r V$, the operator $\wedge^r f$ is also upper triangular, and its diagonal
+% entries are precisely the products $\lambda_{i_1}\cdots\lambda_{i_r}$ with $1\le i_1<\cdots<i_r\le n$.
+% Therefore
+% \[
+% \alpha_r(f)=\Tr(\wedge^r f)=\sum_{1\le i_1<\cdots<i_r\le n}\lambda_{i_1}\cdots\lambda_{i_r}
+% \;=\;e_r(\lambda_1,\dots,\lambda_n).
+% \]
+% Comparing with the expansion of $\prod_{i=1}^n(1+t\lambda_i)$ above gives \eqref{eq:GF}. This proves
+% \[
+% \det(\Id_V+f)=\sum_{r=0}^n \alpha_r(f).
+% \]
+
+% \medskip
+% \noindent\emph{Expression via the characteristic polynomial.}
+% Let $\chi_f(X)=\det(X\Id_V-f)$ be the characteristic polynomial. Over an algebraic closure,
+% \[
+% \chi_f(X)=\prod_{i=1}^n (X-\lambda_i)
+% = X^n - e_1(\lambda)\,X^{n-1} + e_2(\lambda)\,X^{n-2} - \cdots + (-1)^n e_n(\lambda),
+% \]
+% with $e_r(\lambda)=e_r(\lambda_1,\dots,\lambda_n)$.
+% Since we have just shown $\alpha_r(f)=e_r(\lambda)$, it follows that
+% \[
+% \boxed{\ \ \alpha_r(f)=e_r(\lambda_1,\dots,\lambda_n)
+% \;=\;(-1)^r\,[X^{\,n-r}]\ \chi_f(X)\ },
+% \]
+% i.e.\ $\alpha_r(f)$ is, up to the sign $(-1)^r$, the coefficient of $X^{\,n-r}$ in $\chi_f(X)$.
+% In particular,
+% \[
+% \alpha_1(f)=e_1(\lambda)=\Tr(f),\qquad
+% \alpha_n(f)=e_n(\lambda)=\det(f).
+% \]
+
+% \medskip
+% This completes the proof.
+% \end{proof}
+
+% \begin{exercise}[17]
+% Let $M$ be an $R$-module which is both Artinian and Noetherian. Suppose $g=f_1+\cdots+f_n$ is an automorphism of $M$ with $f_i\in\End_R(M)$. Prove that some $f_i$ must be an automorphism.
+% % \emph{Hint:} Induct on $n$; for $n=2$ one may use a consequence of the Krull--Schmidt theorem or Fitting's lemma.
+% \end{exercise}
+
+% \begin{proof}
+% We argue by induction on $n\ge 1$. The case $n=1$ is trivial. 
+% Fix $n\ge 2$ and assume the statement holds for all smaller values.
+
+% \medskip
+% \noindent\textbf{Preliminaries (Fitting for finite length modules).}
+% Since $M$ is both Noetherian and Artinian, $M$ has finite length. For any $h\in\End_R(M)$, 
+% \emph{Fitting's lemma} gives a decomposition
+% \[
+% M \;=\; \Ker(h^t)\ \oplus\ \Im(h^t)
+% \]
+% for $t\gg 0$, with $h$ nilpotent on $\Ker(h^t)$ and an automorphism on $\Im(h^t)$.
+% In particular, the descending chain $\Im(h)\supseteq\Im(h^2)\supseteq\cdots$ stabilizes, and the stable image
+% \[
+% \Im_\infty(h):=\bigcap_{k\ge 1}\Im(h^k)
+% \]
+% is the largest $h$-stable submodule on which $h$ restricts to an automorphism; moreover, $h$ is nilpotent on $M/\Im_\infty(h)$.
+
+% \medskip
+% \noindent\textbf{Step 1: Pass to a quotient to kill one summand.}
+% Consider the quotient $Q:=M/\Im(f_n)$. Since $g$ is surjective and $\pi:M\twoheadrightarrow Q$ is surjective, 
+% the induced endomorphism
+% \[
+% \overline{g} \;=\; \pi\circ g \;=\; \sum_{i=1}^{n-1}\pi\circ f_i
+% \qquad\text{on }Q
+% \]
+% is surjective, hence bijective (finite length). By the induction hypothesis (applied to $Q$ and the $n-1$ maps $\overline{f_i}:=\pi\circ f_i$), 
+% there exists some index $i\in\{1,\dots,n-1\}$ for which $\overline{f_i}$ is an automorphism of $Q$.
+
+% Fix such an $i$, and write
+% \[
+% H:=\Im(f_n)\subset M,\qquad \pi:M\twoheadrightarrow Q=M/H.
+% \]
+% Then $\overline{f_i}:Q\to Q$ is an automorphism. Equivalently,
+% there exists $s\in\End_R(M)$ such that
+% \begin{equation}\label{eq:sf_i_modH}
+% \pi\circ s\circ f_i \;=\; \pi\qquad\Longleftrightarrow\qquad 
+% (\Id_M - s f_i)(M)\ \subseteq\ H.
+% \end{equation}
+% Set
+% \[
+% u \;:=\; \Id_M - s f_i\ \in\End_R(M).
+% \]
+% By \eqref{eq:sf_i_modH}, $u(M)\subseteq H=\Im(f_n)$. Iterating,
+% \begin{equation}\label{eq:u-power-into-fn}
+% u^k(M)\ \subseteq\ \Im\bigl(f_n^k\bigr)\qquad\text{for all }k\ge 1,
+% \end{equation}
+% because $u(M)\subseteq\Im(f_n)$ implies $u^2(M)\subseteq u(\Im f_n)\subseteq \Im f_n + \Im(f_n^2)\subseteq \Im(f_n^2)$, and inductively.
+
+% \medskip
+% \noindent\textbf{Step 2: A unipotent factor.}
+% Compose $g$ on the left with $s$ and use $g=\sum_{j=1}^n f_j$:
+% \[
+% s g \;=\; s f_i \;+\; \sum_{j\ne i} s f_j \;=\; (\Id_M - u) \;+\; \sum_{j\ne i} s f_j
+% \;=\; \Id_M \;+\; w,
+% \]
+% where
+% \[
+% w\;:=\; -u\;+\; \sum_{j\ne i}s f_j\ \in \End_R(M).
+% \]
+% By construction, each summand on the right maps $M$ into $\Im(f_n)$; hence
+% \begin{equation}\label{eq:w-into-fn}
+% w(M)\ \subseteq\ \Im(f_n).
+% \end{equation}
+% Since $g$ is an automorphism, so is $s g=\Id_M+w$.
+
+% \medskip
+% \noindent\textbf{Step 3: Nilpotence modulo the stable image.}
+% Let $I:=\Im_\infty(f_n)=\bigcap_{k\ge 1}\Im(f_n^k)$. By Fitting, $f_n$ is an automorphism on $I$ and nilpotent on $M/I$.
+% From \eqref{eq:w-into-fn} we get $w(M)\subseteq \Im(f_n)$, hence $w(M/I)\subseteq \Im(f_n)/I$. But $f_n$ is nilpotent on $M/I$, so
+% $\Im(f_n^k)/I=0$ for $k\gg 0$. Using \eqref{eq:u-power-into-fn} and the definition of $w$, it follows that
+% \[
+% \overline{w}^{\,k}=0\qquad\text{on }M/I\ \text{ for }k\gg 0,
+% \]
+% i.e.\ $\overline{w}$ is nilpotent on $M/I$. Therefore $\Id_{M/I}+\overline{w}$ is an automorphism of $M/I$.
+
+% \medskip
+% \noindent\textbf{Step 4: Restrict to the stable image.}
+% On $I$, $f_n$ is an automorphism; in particular $I\subseteq \Im(f_n)$, so \eqref{eq:w-into-fn} gives $w(I)\subseteq I$.
+% Hence $(\Id_I+w|_I)$ is an endomorphism of $I$. Since $\Id_M+w$ is an automorphism of $M$, its restriction to $I$ is surjective, hence (finite length) an automorphism of $I$.
+% Thus both the induced map on $M/I$ and the restriction to $I$ of $\Id_M+w=s g$ are automorphisms; 
+% by the short five lemma (or elementary diagram chase on $0\to I\to M\to M/I\to 0$),
+% $s g=\Id_M+w$ is an automorphism of $M$ (which we already knew), and in particular the inverse can be expressed as a convergent (finite) polynomial in $w$:
+% \[
+% (s g)^{-1}\;=\; \Id_M \;+\; c_1 w \;+\; \cdots \;+\; c_t w^t
+% \quad\text{for some }t,\ c_\ell\in R.
+% \]
+
+% \medskip
+% \noindent\textbf{Step 5: Conclude that $f_i$ is an automorphism.}
+% From $s g=\Id_M+w$ and the definition of $u=\Id_M-s f_i$ we obtain
+% \[
+% s(g-f_i)\;=\; (\Id_M+w) - s f_i\;=\; (\Id_M - s f_i) + w \;=\; u+w.
+% \]
+% Therefore
+% \[
+% \Id_M \;=\; (s g)^{-1}\, s g\;=\; (s g)^{-1}\,s f_i\;+\;(s g)^{-1}(u+w).
+% \]
+% The second summand on the right maps $M$ into $\Im(f_n)$ (by \eqref{eq:w-into-fn} and $u(M)\subseteq \Im(f_n)$), hence into $H$.
+% Composing with the projection $\pi:M\twoheadrightarrow Q=M/H$ gives
+% \[
+% \Id_Q \;=\; \overline{(s g)^{-1}\,s f_i}.
+% \]
+% Thus $(s g)^{-1}s f_i$ is surjective modulo $H$, whence (finite length) surjective on $M$; but a surjective endomorphism of $M$ is an automorphism. 
+% Since $(s g)^{-1}s$ is an automorphism (composition of automorphisms), it follows that $f_i$ is an automorphism of $M$.
+
+% \medskip
+% By induction, the claim holds for all $n\ge 1$.
+% \end{proof}
+
+% \begin{exercise}[18]
+% Suppose an Artinian and Noetherian module $M\cong M_1\oplus\cdots\oplus M_m$ is isomorphic to
+% $M'\cong M'_1\oplus\cdots\oplus M'_n$, where each $M_i$ and $M'_j$ is indecomposable. 
+% Prove that $m=n$ and, after reindexing if necessary, $M_i\cong M'_i$ for all $i$ (Krull--Schmidt uniqueness).
+% \end{exercise}
+
+% \begin{proof}
+% Since $M$ is both Artinian and Noetherian, it has finite length. We use two standard lemmas.
+
+% \medskip
+% \noindent\textbf{Lemma 1 (Fitting).}
+% Let $X$ be a finite-length $R$-module and $f\in\End_R(X)$. Then for $t\gg0$,
+% \[
+% X=\Ker(f^t)\ \oplus\ \Im(f^t),
+% \]
+% $f$ is nilpotent on $\Ker(f^t)$ and an automorphism on $\Im(f^t)$.
+
+% \smallskip
+% \noindent\textbf{Lemma 2 (Endomorphism ring of an indecomposable is local).}
+% If $X$ is indecomposable of finite length, then every $f\in\End_R(X)$ is either an automorphism
+% or nilpotent. Consequently $\End_R(X)$ is a local ring with maximal ideal
+% \[
+% J_X=\{\,\varphi\in\End_R(X)\mid \varphi\ \text{is not an automorphism}\,\},
+% \]
+% and $J_X$ is the nilpotent ideal of nonunits.
+
+% \emph{Proof.} Applying Lemma~1 to $f$ on $X$, the splitting forces one of the summands to be $0$
+% (because $X$ is indecomposable). Hence either $\Im(f^t)=0$ (so $f$ is nilpotent) or $\Ker(f^t)=0$
+% (so $f$ is invertible). The set of nonunits is an ideal, and a unique maximal one since any element
+% outside it is a unit. \qed
+
+% \medskip
+% Let $\phi:M\overset{\sim}{\longrightarrow}M'$ be a fixed isomorphism, and let
+% \[
+% \iota_i:M_i\hookrightarrow M,\quad \pi_i:M\to M_i\qquad (1\le i\le m),
+% \]
+% \[
+% \iota'_j:M'_j\hookrightarrow M',\quad \pi'_j:M'\to M'_j\qquad (1\le j\le n)
+% \]
+% be the canonical inclusions and projections. Define the \emph{matrix entries}
+% \[
+% \phi_{j i}\ :=\ \pi'_j\circ \phi\circ \iota_i\ \in\ \Hom_R(M_i,M'_j),\qquad
+% \psi_{i j}\ :=\ \pi_i\circ \phi^{-1}\circ \iota'_j\ \in\ \Hom_R(M'_j,M_i).
+% \]
+% Then the identities $\phi^{-1}\phi=\Id_M$ and $\phi\phi^{-1}=\Id_{M'}$ translate into
+% \begin{equation}\label{eq:matrix-identities}
+% \sum_{j=1}^n \psi_{i j}\,\phi_{j i}\ =\ \Id_{M_i}\qquad(1\le i\le m),\qquad
+% \sum_{i=1}^m \phi_{j i}\,\psi_{i j}\ =\ \Id_{M'_j}\qquad(1\le j\le n).
+% \end{equation}
+
+% \medskip
+% \noindent\textbf{Claim.} For each fixed $i$, there is some $j$ with $\phi_{j i}$ an isomorphism  
+% (hence also $\psi_{i j}$ an isomorphism).
+
+% \emph{Proof of claim.}
+% Fix $i$. Consider the finite-length indecomposable module $M_i$ and the ring
+% $E_i:=\End_R(M_i)$, which is local by Lemma~2 with maximal ideal $J_i$.
+% The endomorphisms $t_{j}:=\psi_{i j}\,\phi_{j i}\in E_i$ satisfy
+% $\sum_{j=1}^n t_{j}=\Id_{M_i}$ by \eqref{eq:matrix-identities}.
+% If every $t_j$ were a nonunit, they would all lie in the maximal ideal $J_i$,
+% and thus their sum could not be a unit; contradiction. Hence some $t_{j_0}$ is a unit.
+
+% Now $t_{j_0}=\psi_{i j_0}\,\phi_{j_0 i}$ invertible implies that $\phi_{j_0 i}$ is a split monomorphism
+% (with left inverse $\psi_{i j_0} t_{j_0}^{-1}$) and $\psi_{i j_0}$ is a split epimorphism.
+% Since both domain and codomain are indecomposable, the image of a split monomorphism is a nonzero
+% direct summand of $M'_{j_0}$, hence equals $M'_{j_0}$; therefore $\phi_{j_0 i}$ is surjective and hence an isomorphism.
+% Similarly $\psi_{i j_0}$ is an isomorphism. \qed
+
+% \medskip
+% From the claim we can, after reindexing the $M'_j$, assume $\phi_{11}:M_1\to M'_1$ is an isomorphism.
+% Write $M=M_1\oplus \widetilde{M}$ and $M'=M'_1\oplus \widetilde{M'}$ with
+% $\widetilde{M}=\bigoplus_{i=2}^m M_i$ and $\widetilde{M'}=\bigoplus_{j=2}^n M'_j$.
+% Consider the composite
+% \[
+% \widetilde{\phi}\ :=\ (\pi'_{\widetilde{M'}})\circ \phi\circ \iota_{\widetilde{M}}:\ \widetilde{M}\longrightarrow \widetilde{M'},
+% \]
+% and the map
+% \[
+% \theta\ :=\ (\pi'_{1})\circ \phi\circ \iota_{1}=\phi_{11}:\ M_1\overset{\sim}{\longrightarrow}M'_1.
+% \]
+% Since $\phi$ is an isomorphism and $\theta$ is an isomorphism on the summand $M_1$,
+% a standard diagram chase (or the $2\times 2$ block-matrix inversion over additive categories)
+% shows that $\widetilde{\phi}$ is also an isomorphism.
+% (Equivalently: $\phi$ has a block matrix $\begin{psmallmatrix}\theta & * \\ * & \widetilde{\phi}\end{psmallmatrix}$
+% with invertible $\theta$; then the Schur complement argument gives $\widetilde{\phi}$ invertible.)
+
+% Thus we have exhibited isomorphisms
+% \[
+% M_1\ \cong\ M'_1,\qquad \widetilde{M}\ \cong\ \widetilde{M'}.
+% \]
+% By induction on the number of summands (finite length ensures termination),
+% we conclude $m=n$ and, after reindexing, $M_i\cong M'_i$ for all $i$.
+% \end{proof}
+
+% \begin{exercise}[19]
+% Let $M_1\oplus M_2\cong N_1\oplus N_2$ be Artinian and Noetherian modules. Using the previous exercise, prove that if $M_1\cong N_1$ then $M_2\cong N_2$ (cancellation).
+% \end{exercise}
+
+% \begin{proof}
+% Since all modules in sight are both Artinian and Noetherian, they have finite length, so the
+% Krull--Schmidt theorem (previous exercise) applies: each admits a decomposition into a finite
+% direct sum of indecomposable modules, unique up to permutation and isomorphism of the factors.
+
+% Choose indecomposable decompositions
+% \[
+% M_1 \;\cong\; \bigoplus_{i=1}^r A_i, \qquad
+% M_2 \;\cong\; \bigoplus_{j=1}^s B_j,\qquad
+% N_1 \;\cong\; \bigoplus_{i=1}^r A'_i, \qquad
+% N_2 \;\cong\; \bigoplus_{j=1}^t B'_j,
+% \]
+% with each $A_i,A'_i,B_j,B'_j$ indecomposable. (We have indexed $N_1$ with $r$ terms to match $M_1$ below.)
+
+% The hypothesis $M_1\cong N_1$ implies, by Krull--Schmidt \emph{uniqueness}, that after
+% reindexing we may assume $A_i\cong A'_i$ for all $i=1,\dots,r$.
+% Likewise, from $M_1\oplus M_2\cong N_1\oplus N_2$ we obtain
+% \[
+% \bigoplus_{i=1}^r A_i \;\oplus\; \bigoplus_{j=1}^s B_j
+% \;\;\cong\;\;
+% \bigoplus_{i=1}^r A'_i \;\oplus\; \bigoplus_{j=1}^t B'_j.
+% \]
+% Applying Krull--Schmidt uniqueness again to these two decompositions, and using the already
+% established matches $A_i\cong A'_i$, we can \emph{cancel} the $r$ common summands to conclude that
+% the remaining indecomposable summands match up as multisets:
+% after reindexing, $B_j\cong B'_j$ for all $j$ and $s=t$.
+% Hence
+% \[
+% M_2\;\cong\;\bigoplus_{j=1}^s B_j \;\cong\; \bigoplus_{j=1}^s B'_j \;\cong\; N_2.
+% \]
+
+% Therefore, from $M_1\oplus M_2\cong N_1\oplus N_2$ and $M_1\cong N_1$ it follows that $M_2\cong N_2$.
+% \end{proof}
+
+% \begin{exercise}[20]
+% Prove that every Artinian and Noetherian module has a unique (up to isomorphism and permutation) decomposition as a finite direct sum of indecomposable modules. Apply this to finite abelian groups (i.e., finite $\mathbb{Z}$-modules).
+% \end{exercise}
+
+% \begin{proof}
+% \textbf{Step 1: Existence of a decomposition.}  
+% Let $M$ be an $R$-module which is both Artinian and Noetherian. Then $M$ has finite length.  
+% If $M$ itself is indecomposable, we are done. If not, then there exist nontrivial submodules $M_1,M_2$ with $M\cong M_1\oplus M_2$. Applying the same reasoning to each summand, we obtain a direct sum decomposition of $M$ into indecomposable modules. This process must terminate after finitely many steps since the length of the module decreases strictly at each step, and $M$ has finite length. Hence $M\cong M_1\oplus\cdots\oplus M_m$ with $M_i$ indecomposable.
+
+% \medskip
+% \textbf{Step 2: Uniqueness (Krull--Schmidt).}  
+% Suppose $M$ admits two decompositions into indecomposable summands:
+% \[
+% M\ \cong\ M_1\oplus\cdots\oplus M_m \ \cong\ N_1\oplus\cdots\oplus N_n.
+% \]
+% From the previous exercise, the endomorphism ring of an indecomposable finite-length module is local. Applying the Krull--Schmidt theorem, we conclude that $m=n$ and, after a suitable reindexing, $M_i\cong N_i$ for all $i$. Thus the decomposition of $M$ into indecomposable modules is unique up to isomorphism and permutation of summands.
+
+% \medskip
+% \textbf{Step 3: Application to finite abelian groups.}  
+% A finite abelian group $G$ is precisely a finitely generated $\mathbb{Z}$-module which is both Artinian and Noetherian. By the above, it decomposes uniquely as a direct sum of indecomposable $\mathbb{Z}$-modules. The indecomposable finite abelian groups are exactly the primary cyclic groups $\mathbb{Z}/p^k$ for primes $p$ and $k\ge 1$. Therefore
+% \[
+% G \ \cong\ \bigoplus_{i=1}^m \mathbb{Z}/p_i^{\,a_i},
+% \]
+% for uniquely determined (up to order) prime powers $p_i^{a_i}$. This recovers the classical \emph{fundamental theorem of finite abelian groups}: every finite abelian group is a finite direct sum of cyclic $p$-power groups, uniquely determined up to order.
+% \end{proof}
+
+\begin{exercise}[21]
+Prove that every direct summand of a projective module is projective.
+\end{exercise}
+
+\begin{proof}
+Let $P$ be a projective $R$-module and suppose $P \cong M \oplus N$ for some $R$-modules $M,N$.
+We must show that $M$ is projective (and by symmetry the same then holds for $N$).
+
+Write
+\[
+\iota_M:M\longrightarrow P,\qquad \pi_M:P\longrightarrow M
+\]
+for the canonical inclusion and projection, so that $\pi_M\circ \iota_M=\Id_M$.
+
+Recall the lifting property characterization of projectives:
+an $R$-module $X$ is projective iff for every epimorphism $f:A\twoheadrightarrow B$ and every
+$R$-linear map $g:X\to B$, there exists $h:X\to A$ with $f\circ h=g$.
+
+Let $f:A\twoheadrightarrow B$ be any epimorphism and $g:M\to B$ any $R$-linear map.
+Consider the composite $g\circ \pi_M:P\to B$. Since $P$ is projective, there exists
+an $R$-linear map
+\[
+H:P\longrightarrow A\qquad\text{such that}\qquad f\circ H=g\circ \pi_M.
+\]
+Define $h:=H\circ \iota_M:M\to A$. Then
+\[
+f\circ h \;=\; f\circ H\circ \iota_M \;=\; (g\circ \pi_M)\circ \iota_M 
+\;=\; g\circ (\pi_M\circ \iota_M) \;=\; g\circ \Id_M \;=\; g.
+\]
+Thus $g$ lifts along $f$, and since $f$ and $g$ were arbitrary, $M$ is projective.
+
+% \medskip
+% \noindent\emph{Alternative viewpoint (idempotents).}
+% If $P$ is projective and $P=M\oplus N$, then $e:=\iota_M\pi_M\in\End_R(P)$
+% is an idempotent ($e^2=e$) with image $M$. Conversely, the image of any idempotent
+% endomorphism of a projective module is projective. Hence direct summands of $P$
+% are projective.
+
+% \medskip
+% \noindent\emph{Corollary.}
+% Since free modules are projective and a direct summand of a free module is again a direct summand
+% of a projective module, we recover the standard characterization:
+% \[
+% \text{projective modules} \;=\; \{\text{direct summands of free modules}\}.
+% \]
+\end{proof}
+
+\begin{exercise}[22]
+If integers $m$ and $n$ are coprime, prove that the $\mathbb{Z}/(mn)$-module $\mathbb{Z}/m$ is projective but not free.
+\end{exercise}
+
+\begin{proof}
+Write $R=\mathbb{Z}/(mn)$. We give two standard arguments for projectivity and then show non-freeness.
+
+\medskip
+\noindent\textbf{Projective}
+
+Since $\gcd(m,n)=1$, the Chinese Remainder Theorem gives a ring isomorphism
+\[
+\Phi:R \xrightarrow{\;\sim\;} \mathbb{Z}/m \times \mathbb{Z}/n,\qquad
+\overline{x}\longmapsto (\overline{x}\bmod m,\ \overline{x}\bmod n).
+\]
+Let $e:=\Phi^{-1}(1,0)\in R$ and $1-e=\Phi^{-1}(0,1)$. Then $e^2=e$, $(1-e)^2=1-e$, and $e(1-e)=0$.
+Hence, as $R$-modules,
+\[
+R \;\cong\; Re \;\oplus\; R(1-e).
+\]
+Applying $\Phi$ on both summands, one checks
+\[
+Re \;\cong\; \mathbb{Z}/m \times 0 \;\cong\; \mathbb{Z}/m, \qquad
+R(1-e) \;\cong\; 0 \times \mathbb{Z}/n \;\cong\; \mathbb{Z}/n
+\]
+as $R$-modules (where $R$ acts via the projection to the corresponding factor).
+Thus $\mathbb{Z}/m \cong Re$ is a \emph{direct summand} of the free $R$-module $R$, hence projective.
+
+% \smallskip
+% \noindent\emph{Alternative (split short exact sequence).}
+% Consider the exact sequence of $R$-modules induced by reduction modulo $m$:
+% \[
+% 0 \longrightarrow \mathbb{Z}/n \xrightarrow{\;\iota\;} R \xrightarrow{\;\pi\;} \mathbb{Z}/m \longrightarrow 0,
+% \]
+% where $\iota(\overline{y})=\overline{ny}$ and $\pi(\overline{x})=\overline{x}\ (\bmod m)$.
+% Choose $a,b\in\mathbb{Z}$ with $am+bn=1$. Then the map $s:\mathbb{Z}/m\to R$, $s(\overline{t})=\overline{bt}$,
+% is $R$-linear and satisfies $\pi\circ s=\Id_{\mathbb{Z}/m}$, so the sequence splits:
+% \[
+% R \;\cong\; \mathbb{Z}/m \oplus \mathbb{Z}/n \quad\text{as $R$-modules.}
+% \]
+% Hence $\mathbb{Z}/m$ is a direct summand of a free $R$-module and is projective.
+
+\medskip
+\noindent\textbf{Not free (unless $n=1$).}
+
+Assume $n>1$. If $\mathbb{Z}/m$ were free over $R$, say $\mathbb{Z}/m \cong R^{\oplus r}$,
+then the $R$-action on it would be faithful; in particular, the annihilator would be $0$.
+But for $x\in \mathbb{Z}/m$ and $\overline{n}\in R$, we have
+\[
+\overline{n}\cdot x \;=\; \overline{0}\quad\text{in }\mathbb{Z}/m,
+\]
+because the $R$-action on $\mathbb{Z}/m$ factors through the projection $R\to \mathbb{Z}/m$.
+Thus $nR=\Ann_R(\mathbb{Z}/m)\neq 0$ (since $n>1$), contradicting freeness.
+Therefore $\mathbb{Z}/m$ is not free as an $R$-module when $n>1$.
+
+% \smallskip
+% \noindent\emph{Cardinality check (optional).}
+% A free $R$-module $R^{\oplus r}$ has cardinality $(mn)^r$; but $|\mathbb{Z}/m|=m$ is not of this form for any $r\ge1$ when $n>1$.
+
+% \medskip
+% \noindent\textbf{Conclusion.}
+% For coprime $m,n$ with $n>1$, the $\mathbb{Z}/(mn)$-module $\mathbb{Z}/m$ is projective (a direct summand of $R$) but not free.
+% If $n=1$ (i.e., $R=\mathbb{Z}/m$), then $\mathbb{Z}/m$ \emph{is} free of rank $1$, consistent with the above.
+\end{proof}
+
+\begin{exercise}[23]
+Prove that an $R$-module $M$ is projective if and only if there exist elements $x_i\in M$ and homomorphisms $f_i\in\Hom_R(M,R)$ (only finitely many $f_i$ nonzero on each given $x\in M$) such that for all $x\in M$,
+\[
+x=\sum_i f_i(x)\,x_i.
+\]
+(In particular, $f_i(x)=0$ for all but finitely many $i$ for each $x$.)
+\end{exercise}
+
+\begin{proof}
+\medskip
+\noindent\textbf{($\Rightarrow$) If $M$ is projective, such $\{x_i,f_i\}$ exist.}
+
+Since $M$ is projective, it is a direct summand of a free module. Equivalently, there exist a set $I$, a surjection
+\[
+\pi:\ R^{(I)}\twoheadrightarrow M
+\]
+and a splitting (section) $s:M\to R^{(I)}$ with $\pi\circ s=\Id_M$. Here $R^{(I)}=\bigoplus_{i\in I} R$ is the free module on $I$,
+with standard basis $\{e_i\}_{i\in I}$ and coordinate projections $\pr_i:R^{(I)}\to R$.
+
+Define
+\[
+x_i:=\pi(e_i)\in M,\qquad f_i:=\pr_i\circ s\ \in \Hom_R(M,R)\qquad (i\in I).
+\]
+For any $x\in M$, the element $s(x)\in R^{(I)}$ has \emph{finite support} (by definition of direct sum), hence
+$f_i(x)=\pr_i(s(x))=0$ for all but finitely many $i$. Moreover,
+\[
+x=(\pi\circ s)(x)=\pi\!\left(\sum_{i\in I} \pr_i(s(x))\,e_i\right)
+=\sum_{i\in I} \pr_i(s(x))\,\pi(e_i)
+=\sum_{i\in I} f_i(x)\,x_i,
+\]
+which is a finite sum for each $x$. This is exactly the desired property.
+
+\medskip
+\noindent\textbf{($\Leftarrow$) If such $\{x_i,f_i\}$ exist, then $M$ is projective.}
+
+Assume there are elements $x_i\in M$ and maps $f_i\in\Hom_R(M,R)$ such that for each $x\in M$,
+$f_i(x)=0$ for all but finitely many $i$ and $x=\sum_i f_i(x)\,x_i$.
+
+Let $I$ be the index set of the pairs $(x_i,f_i)$. Define $R$-linear maps
+\[
+\Phi:\ R^{(I)}\longrightarrow M,\qquad \Phi\bigl((r_i)_{i\in I}\bigr)=\sum_{i\in I} r_i\,x_i,
+\]
+\[
+\Psi:\ M\longrightarrow R^{(I)},\qquad \Psi(x)=(f_i(x))_{i\in I}.
+\]
+Both are well-defined: for $\Phi$, an element of $R^{(I)}$ has only finitely many nonzero $r_i$, so the sum is finite;
+for $\Psi$, by hypothesis, for each $x$ only finitely many $f_i(x)$ are nonzero, so $\Psi(x)\in R^{(I)}$.
+
+By construction, for every $x\in M$,
+\[
+(\Phi\circ \Psi)(x)=\Phi\bigl((f_i(x))_i\bigr)=\sum_{i\in I} f_i(x)\,x_i=x.
+\]
+Hence $\Phi\circ \Psi=\Id_M$. Therefore $M$ is a direct summand of the free module $R^{(I)}$:
+\[
+R^{(I)}\xrightarrow{\ \Phi\ } M,\qquad M\xrightarrow{\ \Psi\ } R^{(I)},\qquad \Phi\circ\Psi=\Id_M.
+\]
+Being a direct summand of a free module, $M$ is projective.
+
+% \medskip
+% \noindent\textbf{Remarks.}
+% \begin{itemize}
+% \item The family $\{(x_i,f_i)\}_{i\in I}$ is called a \emph{dual basis} (or \emph{locally finite dual basis}) of $M$.
+% \item If $I$ is finite, this recovers the usual “finite dual basis” characterization of \emph{finite projective} modules.
+% \end{itemize}
+% This proves the equivalence.
+\end{proof}
+
+\begin{exercise}[24]
+If $M$ is a finitely generated projective $R$-module, prove that there exist $x_1,\dots,x_n\in M$ and $f_1,\dots,f_n\in\Hom_R(M,R)$ such that
+\[
+\forall x\in M:\quad x=\sum_{i=1}^n f_i(x)\,x_i,\qquad
+\forall f\in\Hom_R(M,R):\quad f=\sum_{i=1}^n f(x_i)\,f_i.
+\]
+\end{exercise}
+
+\begin{proof}
+Since $M$ is finitely generated projective, it is a direct summand of a finite free module.
+Thus there exist an integer $n\ge1$, an epimorphism
+\[
+\pi:R^n\twoheadrightarrow M
+\]
+and a section (splitting) $s:M\to R^n$ with
+\[
+\pi\circ s=\Id_M.
+\]
+Let $\{e_1,\dots,e_n\}$ be the standard basis of $R^n$, and let
+\[
+\varepsilon_i:R^n\longrightarrow R,\qquad \varepsilon_i(r_1,\dots,r_n)=r_i
+\]
+be the coordinate projections.
+
+Define
+\[
+x_i:=\pi(e_i)\in M,\qquad f_i:=\varepsilon_i\circ s\ \in \Hom_R(M,R)\qquad (1\le i\le n).
+\]
+
+\medskip
+\noindent\emph{First identity.}
+For any $x\in M$, write $s(x)=(a_1,\dots,a_n)\in R^n$, so $a_i=\varepsilon_i(s(x))=f_i(x)$.
+Then
+\[
+x=(\pi\circ s)(x)=\pi(a_1e_1+\cdots+a_ne_n)=a_1\pi(e_1)+\cdots+a_n\pi(e_n)
+=\sum_{i=1}^n f_i(x)\,x_i.
+\]
+
+\medskip
+\noindent\emph{Second identity.}
+Let $f\in\Hom_R(M,R)$. For any $x\in M$, using $s(x)=(a_1,\dots,a_n)$ with $a_i=f_i(x)$, we have
+\[
+\Bigl(\sum_{i=1}^n f(x_i)\,f_i\Bigr)(x)
+=\sum_{i=1}^n f(x_i)\,f_i(x)
+=\sum_{i=1}^n f(x_i)\,a_i
+=f\Bigl(\sum_{i=1}^n a_i\,x_i\Bigr)
+=f\Bigl(\pi\bigl(\sum_{i=1}^n a_i e_i\bigr)\Bigr)
+=f\bigl(\pi(s(x))\bigr)
+=f(x).
+\]
+Hence $\sum_{i=1}^n f(x_i)\,f_i=f$ as elements of $\Hom_R(M,R)$.
+
+\medskip
+We have thus produced elements $x_1,\dots,x_n\in M$ and maps $f_1,\dots,f_n\in\Hom_R(M,R)$
+satisfying the required reconstruction formulas. (The sums are finite since $n$ is finite.)
+The family $\{(x_i,f_i)\}_{i=1}^n$ is called a \emph{finite dual basis} of the finite projective module $M$.
+\end{proof}
+
+\begin{exercise}[25]
+Let $R$ be an integral domain. Prove that its field of fractions $K$ is a divisible $R$-module. If, in addition, $R$ is a principal ideal domain (PID), prove that $K$ is an injective $R$-module.
+\end{exercise}
+
+\begin{proof}
+\textbf{Divisibility.}
+
+View $K$ as an $R$-module via the inclusion $R\hookrightarrow K$. 
+Let $0\neq r\in R$ and $x\in K$. Write $x=\dfrac{a}{b}$ with $a\in R$, $0\neq b\in R$. 
+Define
+\[
+y \;=\; \frac{a}{br}\ \in K.
+\]
+Then $r\cdot y = r\cdot \dfrac{a}{br}=\dfrac{a}{b}=x$. 
+Thus for every $0\neq r\in R$ and $x\in K$ there exists $y\in K$ with $ry=x$. 
+Hence $K$ is a divisible $R$-module.
+
+\medskip
+\textbf{Injectivity over a PID.}
+
+Assume now that $R$ is a PID. We prove $K$ is injective by Baer's criterion: 
+an $R$-module $E$ is injective iff for every ideal $I\subseteq R$ every $R$-linear map $\varphi:I\to E$
+extends to an $R$-linear map $R\to E$.
+
+Let $I\subseteq R$ be an ideal and $\varphi:I\to K$ an $R$-linear map. 
+Since $R$ is a PID, either $I=0$ or $I=(a)$ for some $a\in R$.
+
+\smallskip
+\emph{Case $I=0$.} The zero map extends trivially to $R\to K$.
+
+\smallskip
+\emph{Case $I=(a)$ with $a\neq 0$.}
+Then $\varphi$ is determined by the image of the generator $a$, and for $r\in R$,
+\[
+\varphi(ra)=r\,\varphi(a).
+\]
+Define $\psi:R\to K$ by
+\[
+\psi(r)\ :=\ \frac{r}{a}\,\varphi(a)\qquad(r\in R).
+\]
+This is $R$-linear, and for $x=ra\in I$ we have
+\[
+\psi(x)\ =\ \psi(ra)\ =\ \frac{ra}{a}\,\varphi(a)\ =\ r\,\varphi(a)\ =\ \varphi(ra)\ =\ \varphi(x),
+\]
+so $\psi|_I=\varphi$. Thus every map $I\to K$ extends to $R\to K$.
+
+\smallskip
+By Baer's criterion, $K$ is injective as an $R$-module.
+
+% \medskip
+% \noindent\emph{Remark.} Over a PID, an $R$-module is injective iff it is divisible. 
+% Thus the second part also follows from the first together with this characterization.
+\end{proof}
+
+\begin{exercise}[26]
+Let $M$ be a left $R$-module and $L\subset R$ a left ideal. For each $a\in M$, define an $R$-homomorphism
+$f_a:L\to M$ by $f_a(\ell)=\ell a$. Prove that $M$ is injective if and only if, for every left ideal $L$ and every
+homomorphism $f: L\to M$, one has $f=f_a$ for some $a\in M$.
+\end{exercise}
+
+\begin{proof}
+This is Baer's criterion in concrete form.
+
+\medskip
+\noindent\emph{($\Rightarrow$) If $M$ is injective, then every $f:L\to M$ equals $f_a$ for some $a\in M$.}
+Let $i:L\hookrightarrow R$ be the inclusion. Since $M$ is injective, $f$ extends along $i$ to an
+$R$-linear map $F:R\to M$ with $F|_L=f$. Set $a:=F(1)\in M$. For any $\ell\in L$,
+\[
+f(\ell)=F(\ell)=F(\ell\cdot 1)=\ell\cdot F(1)=\ell a=f_a(\ell),
+\]
+so $f=f_a$.
+
+\medskip
+\noindent\emph{($\Leftarrow$) If every $f:L\to M$ is of the form $f_a$, then $M$ is injective.}
+Let $L\subset R$ be any left ideal and $f:L\to M$ an $R$-homomorphism. By hypothesis there exists $a\in M$
+such that $f(\ell)=\ell a$ for all $\ell\in L$. Define $F:R\to M$ by
+\[
+F(r):=r a\qquad(r\in R).
+\]
+Then $F$ is $R$-linear and, for $\ell\in L$, $F(\ell)=\ell a=f(\ell)$, so $F$ extends $f$ along the inclusion
+$L\hookrightarrow R$. Since this holds for every $L$ and $f$, Baer's criterion implies that $M$ is injective.
+
+\medskip
+Thus $M$ is injective if and only if every map from a left ideal $L$ to $M$ is given by left multiplication
+by a fixed element of $M$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
